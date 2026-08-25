@@ -12,6 +12,5 @@ int main()
     cout << "Hello World" << endl;
     cout << "The high score is: " << score << endl;
 
-
     return 0;
 }
