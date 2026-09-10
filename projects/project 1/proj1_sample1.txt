@@ -1,0 +1,543 @@
+What is the name of the file?
+proj1_data2.txt
+National Park Wildfire Simulator
+The fire has started. Protect as much forest as possible!
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  F  T  T  W  W  T  T  T  T  T  T  T  T
+  1   T  T  T  T  T  W  W  T  T  M  M  T  T  T  T
+  2   T  T  T  T  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  T  F  T  C  T  T  T  W  W  T  T  T
+  6   T  T  C  T  T  T  C  C  C  C  W  W  T  T  T
+  7   T  T  C  T  T  T  T  T  T  M  M  M  M  T  T
+  8   T  T  C  C  C  C  C  C  C  C  C  T  T  F  T
+  9   T  T  T  T  T  T  T  T  T  T  C  E  T  T  T
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:0
+Enter a number from 1 to 5: 6
+Enter a number from 1 to 5: 1
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  F  T  T  W  W  T  T  T  T  T  T  T  T
+  1   T  T  T  T  T  W  W  T  T  M  M  T  T  T  T
+  2   T  T  T  T  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  T  F  T  C  T  T  T  W  W  T  T  T
+  6   T  T  C  T  T  T  C  C  C  C  W  W  T  T  T
+  7   T  T  C  T  T  T  T  T  T  M  M  M  M  T  T
+  8   T  T  C  C  C  C  C  C  C  C  C  T  T  F  T
+  9   T  T  T  T  T  T  T  T  T  T  C  E  T  T  T
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+9 new tree(s) caught fire during hour 1.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  F  T  W  W  T  T  T  T  T  T  T  T
+  1   T  T  F  T  T  W  W  T  T  M  M  T  T  T  T
+  2   T  T  T  T  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  F  B  F  C  T  T  T  W  W  T  T  T
+  6   T  T  C  T  F  T  C  C  C  C  W  W  T  T  T
+  7   T  T  C  T  T  T  T  T  T  M  M  M  M  F  T
+  8   T  T  C  C  C  C  C  C  C  C  C  T  F  B  F
+  9   T  T  T  T  T  T  T  T  T  T  C  E  T  F  T
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice: 3
+Enter a row: -1
+Enter a number from 0 to 9: 5
+Enter a column: 16
+Enter a number from 0 to 14: 3
+The fire at (5, 3) was contained.
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:
+1
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  F  T  W  W  T  T  T  T  T  T  T  T
+  1   T  T  F  T  T  W  W  T  T  M  M  T  T  T  T
+  2   T  T  T  T  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  X  B  F  C  T  T  T  W  W  T  T  T
+  6   T  T  C  T  F  T  C  C  C  C  W  W  T  T  T
+  7   T  T  C  T  T  T  T  T  T  M  M  M  M  F  T
+  8   T  T  C  C  C  C  C  C  C  C  C  T  F  B  F
+  9   T  T  T  T  T  T  T  T  T  T  C  E  T  F  T
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+8 new tree(s) caught fire during hour 2.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  F  W  W  T  T  T  T  T  T  T  T
+  1   T  T  B  T  T  W  W  T  T  M  M  T  T  T  T
+  2   T  T  F  T  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  T  T  T
+  6   T  T  C  T  B  F  C  C  C  C  W  W  T  F  T
+  7   T  T  C  T  F  T  T  T  T  M  M  M  M  B  F
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  F  B  F
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:4
+Hours elapsed: 2
+Trees remaining: 88
+Active fires: 8
+Burned areas: 11
+Contained fires: 1
+Crews remaining: 2
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice: 3
+Enter a row: 6
+Enter a column: 5
+The fire at (6, 5) was contained.
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice: 1
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  F  W  W  T  T  T  T  T  T  T  T
+  1   T  T  B  T  T  W  W  T  T  M  M  T  T  T  T
+  2   T  T  F  T  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  T  T  T
+  6   T  T  C  T  B  X  C  C  C  C  W  W  T  F  T
+  7   T  T  C  T  F  T  T  T  T  M  M  M  M  B  F
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  F  B  F
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice: 2
+5 new tree(s) caught fire during hour 3.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  T  T  T
+  1   T  T  B  T  T  W  W  T  T  M  M  T  T  T  T
+  2   T  F  B  F  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  T  F  T
+  6   T  T  C  T  B  X  C  C  C  C  W  W  F  B  T
+  7   T  T  C  F  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:3
+Enter a row: 5
+Enter a column: 13
+The fire at (5, 13) was contained.
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice: 1
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  T  T  T
+  1   T  T  B  T  T  W  W  T  T  M  M  T  T  T  T
+  2   T  F  B  F  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  T  X  T
+  6   T  T  C  T  B  X  C  C  C  C  W  W  F  B  T
+  7   T  T  C  F  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+4 new tree(s) caught fire during hour 4.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  T  T  T
+  1   T  F  B  F  T  W  W  T  T  M  M  T  T  T  T
+  2   T  B  B  B  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  T  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  F  X  T
+  6   T  T  C  F  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+2 new tree(s) caught fire during hour 5.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  T  T  T
+  1   T  B  B  B  F  W  W  T  T  M  M  T  T  T  T
+  2   T  B  B  B  T  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  T  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  T  F  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+3 new tree(s) caught fire during hour 6.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  T  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  T  T  T
+  2   T  B  B  B  F  T  T  T  T  M  M  T  T  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  T  F  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  F  B  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+3 new tree(s) caught fire during hour 7.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  T  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  T  T  T
+  2   T  B  B  B  B  F  T  T  T  M  M  T  F  T  T
+  3   T  T  C  C  C  C  C  T  T  T  T  F  B  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  B  B  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+4 new tree(s) caught fire during hour 8.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  T  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  F  T  T
+  2   T  B  B  B  B  B  T  T  T  M  M  F  B  F  T
+  3   T  T  C  C  C  C  C  T  T  T  F  B  B  T  T
+  4   T  T  C  T  T  T  C  T  T  T  T  B  B  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+4 new tree(s) caught fire during hour 9.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  F  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  B  F  T
+  2   T  B  B  B  B  B  T  T  T  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  T  T  T  B  B  B  F  T
+  4   T  T  C  T  T  T  C  T  T  T  F  B  B  T  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+2 new tree(s) caught fire during hour 10.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  B  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  B  B  T
+  2   T  B  B  B  B  B  T  T  T  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  T  T  T  B  B  B  B  T
+  4   T  T  C  T  T  T  C  T  T  F  B  B  B  F  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+2 new tree(s) caught fire during hour 11.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  B  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  B  B  T
+  2   T  B  B  B  B  B  T  T  T  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  T  T  F  B  B  B  B  T
+  4   T  T  C  T  T  T  C  T  F  B  B  B  B  B  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+2 new tree(s) caught fire during hour 12.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  B  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  B  B  T
+  2   T  B  B  B  B  B  T  T  T  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  T  F  B  B  B  B  B  T
+  4   T  T  C  T  T  T  C  F  B  B  B  B  B  B  T
+  5   T  T  C  X  B  B  C  T  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:4
+Hours elapsed: 12
+Trees remaining: 57
+Active fires: 2
+Burned areas: 46
+Contained fires: 3
+Crews remaining: 0
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+3 new tree(s) caught fire during hour 13.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  B  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  B  B  T
+  2   T  B  B  B  B  B  T  T  F  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  F  B  B  B  B  B  B  T
+  4   T  T  C  T  T  T  C  B  B  B  B  B  B  B  T
+  5   T  T  C  X  B  B  C  F  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+1 new tree(s) caught fire during hour 14.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  B  T  T
+  1   T  B  B  B  B  W  W  T  T  M  M  T  B  B  T
+  2   T  B  B  B  B  B  T  F  B  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  B  B  B  B  B  B  B  T
+  4   T  T  C  T  T  T  C  B  B  B  B  B  B  B  T
+  5   T  T  C  X  B  B  C  B  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:4
+Hours elapsed: 14
+Trees remaining: 53
+Active fires: 1
+Burned areas: 51
+Contained fires: 3
+Crews remaining: 0
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+1 new tree(s) caught fire during hour 15.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  B  T  T
+  1   T  B  B  B  B  W  W  F  T  M  M  T  B  B  T
+  2   T  B  B  B  B  B  T  B  B  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  B  B  B  B  B  B  B  T
+  4   T  T  C  T  T  T  C  B  B  B  B  B  B  B  T
+  5   T  T  C  X  B  B  C  B  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+1 new tree(s) caught fire during hour 16.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  B  T  T
+  1   T  B  B  B  B  W  W  B  F  M  M  T  B  B  T
+  2   T  B  B  B  B  B  T  B  B  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  B  B  B  B  B  B  B  T
+  4   T  T  C  T  T  T  C  B  B  B  B  B  B  B  T
+  5   T  T  C  X  B  B  C  B  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:2
+0 new tree(s) caught fire during hour 17.
+
+      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14
+  0   T  T  B  B  B  W  W  T  T  T  T  T  B  T  T
+  1   T  B  B  B  B  W  W  B  B  M  M  T  B  B  T
+  2   T  B  B  B  B  B  T  B  B  M  M  B  B  B  T
+  3   T  T  C  C  C  C  C  B  B  B  B  B  B  B  T
+  4   T  T  C  T  T  T  C  B  B  B  B  B  B  B  T
+  5   T  T  C  X  B  B  C  B  T  T  W  W  B  X  T
+  6   T  T  C  B  B  X  C  C  C  C  W  W  B  B  T
+  7   T  T  C  B  B  T  T  T  T  M  M  M  M  B  B
+  8   T  T  C  C  C  C  C  C  C  C  C  T  B  B  B
+  9   T  T  T  T  T  T  T  T  T  T  C  E  B  B  B
+T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance
+All active fires have been contained!
+
+1. Display Park Map
+2. Advance One Hour
+3. Deploy Fire Crew
+4. Display Statistics
+5. Quit
+Enter your choice:5
+Final Results
+Hours elapsed: 17
+Trees remaining: 51
+Active fires: 0
+Burned areas: 54
+Contained fires: 3
+Crews remaining: 0
