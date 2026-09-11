@@ -21,18 +21,30 @@ int main()
 
     cout << "What is the name of the file?" << endl;
     cin >> filename;
-
     mapFile.open(filename);
 
-    for (int row = 0; row < MAP_ROW_SIZE; row++)
+    //
+    while (!mapFile.is_open())
     {
-        for (int col = 0; col < MAP_COL_SIZE; col++)
-        {
-            mapFile >> map[row][col];
-        }
+        cout << "Invalid file name." << endl
+             << "What is the name of the file?" << endl;
+        cin >> filename;
+
+        mapFile.open(filename);
     }
 
-    mapFile.close();
+    for (int row = 0; row < MAP_ROW_SIZE; row++)
+        {
+            for (int col = 0; col < MAP_COL_SIZE; col++)
+            {
+                mapFile >> map[row][col];
+            }
+        }
+
+        mapFile.close();
+
+    cout << "National Park Wildfire Simulator" << endl
+         << "The fire has started. Protect as much forest as possible!\n\n";
 
     displayMap(map, MAP_ROW_SIZE);
     
@@ -55,4 +67,6 @@ void displayMap(char map[][MAP_COL_SIZE], int rows)
         }
         cout << endl;
     }
+
+    cout << "T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance\n\n";
 }
