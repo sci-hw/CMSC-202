@@ -7,12 +7,11 @@
 
 using namespace std;
 
-int const MAP_ROW_SIZE = 10;
-int const MAP_COL_SIZE = 15;
+int const MAP_ROW_SIZE = 10; // constant size of the map's row
+int const MAP_COL_SIZE = 15; // constant size of the map's column
 
-void loadMap();
-void displayMenu(char map[][MAP_COL_SIZE], int rows);
-
+void displayMap(char map[][MAP_COL_SIZE], int rows);
+void displayMenu();
 
 int main()
 {
@@ -22,20 +21,38 @@ int main()
 
     cout << "What is the name of the file?" << endl;
     cin >> filename;
-    mapFile >> filename;
 
     mapFile.open(filename);
 
-    
+    for (int row = 0; row < MAP_ROW_SIZE; row++)
+    {
+        for (int col = 0; col < MAP_COL_SIZE; col++)
+        {
+            mapFile >> map[row][col];
+        }
+    }
 
     mapFile.close();
 
-    cout << map << endl;
-
-
-
-
-
+    displayMap(map, MAP_ROW_SIZE);
+    
 
     return 0;
+}
+
+void displayMap(char map[][MAP_COL_SIZE], int rows)
+{
+    string columnIndexes = "      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14";
+
+    cout << columnIndexes << endl;
+
+    for (int row = 0; row < MAP_ROW_SIZE; row++)
+    {
+        cout << "  " << row << "   ";
+        for (int col = 0; col < MAP_COL_SIZE; col++)
+        {
+            cout << map[row][col] << "  ";
+        }
+        cout << endl;
+    }
 }
