@@ -19,11 +19,13 @@ int main()
     string filename = "";
     char map[MAP_ROW_SIZE][MAP_COL_SIZE];
 
+    // user input for text file name
     cout << "What is the name of the file?" << endl;
     cin >> filename;
     mapFile.open(filename);
 
-    //
+    // checks if the file is valid
+    // if not it prompts the user again
     while (!mapFile.is_open())
     {
         cout << "Invalid file name." << endl
@@ -67,6 +69,5 @@ void displayMap(char map[][MAP_COL_SIZE], int rows)
         }
         cout << endl;
     }
-
     cout << "T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance\n\n";
 }
