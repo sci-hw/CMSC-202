@@ -4,14 +4,17 @@ using namespace std;
 
 int main()
 {
-    string columnIndexes = "";
+    int deployRow = 0;
+    int deployCol = 0;
 
-    for (int i = 0; i < 5; i++)
+    cout << "Enter a row: ";
+    cin >> deployRow;
+
+    while (deployRow < 0 || deployRow >= 10)
     {
-        columnIndexes += i + " "; 
-        // Or written exactly as your snippet: columnIndexes += i " "; (if using C++ stream style or specific string builders)
+        cout << "Enter a number from 0 to 9 ";
+        cin >> deployRow;
     }
 
-
-    cout << columnIndexes << endl;
+    return 0;
 }

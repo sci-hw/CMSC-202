@@ -32,6 +32,7 @@ int menu();
 int getStat(char map[][MAP_COL_SIZE], int rows, int statChar);
 void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows);
 int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows);
+bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows, int crews);
 
 int main()
 {
@@ -73,6 +74,7 @@ int main()
     copyMap(map, mapCopy, MAP_ROW_SIZE);
     int hoursElapsed = 0;
     int crews = INITIAL_CREWS;
+    bool validDeploymet;
 
     cout << "National Park Wildfire Simulator" << endl
          << "The fire has started. Protect as much forest as possible!" << endl;
@@ -119,6 +121,12 @@ int main()
                     break;
 
                 case DEPLOY:
+                    validDeploymet = deployCrew(map, mapCopy, MAP_ROW_SIZE, crews);
+
+                    if (validDeploymet)
+                    {
+                        crews -= 1;
+                    }
                     break;
 
                 case STATISTICS:
@@ -279,17 +287,45 @@ int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
     return newFires;
 }
 
+bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows, int crews)
+{
+    int deployRow = 0;
+    int deployCol = 0;
 
+    if (crews == 0)
+    {
+        cout << "No more crews available" << endl;
+        return false;
+    }
 
+    cout << "Enter a row: ";
+    cin >> deployRow;
 
+    while (deployRow < 0 || deployRow >= MAP_ROW_SIZE)
+    {
+        cout << "Enter a number from 0 to 9 ";
+        cin >> deployRow;
+    }
 
+    cout << "Enter a column: ";
+    cin >> deployCol;
 
+    while (deployCol < 0 || deployCol >= MAP_COL_SIZE)
+    {
+        cout << "Enter a number from 0 to 14 ";
+        cin >> deployCol;
+    }
 
-
-
-
-
-
-
-
-
+    if (map[deployRow][deployCol] == ACTIVE)
+    {
+        map[deployRow][deployCol] = CONTAINED;
+        cout << "The fire at ("<< deployRow << ", " << deployCol << ") was contained." << endl;
+        copyMap(map, mapCopy, MAP_ROW_SIZE);
+        return true;
+    }
+    else
+    {
+        cout << "No fire at the location" << endl;
+        return false;
+    }
+}
