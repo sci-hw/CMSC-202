@@ -16,10 +16,6 @@ char const TREE = 'T';
 char const ACTIVE = 'F';
 char const BURNED = 'B';
 char const CONTAINED = 'X';
-char const WATER = 'W';
-char const MOUNTAIN = 'M';
-char const CLEARING = 'C';
-char const ENTRANCE = 'E';
 
 int const DISPLAY = 1;
 int const ADVANCE = 2;
@@ -303,7 +299,7 @@ bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
 
     while (deployRow < 0 || deployRow >= MAP_ROW_SIZE)
     {
-        cout << "Enter a number from 0 to 9 ";
+        cout << "Enter a number from 0 to 9: ";
         cin >> deployRow;
     }
 
@@ -312,7 +308,7 @@ bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
 
     while (deployCol < 0 || deployCol >= MAP_COL_SIZE)
     {
-        cout << "Enter a number from 0 to 14 ";
+        cout << "Enter a number from 0 to 14: ";
         cin >> deployCol;
     }
 
