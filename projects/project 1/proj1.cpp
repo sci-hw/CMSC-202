@@ -11,7 +11,7 @@ int const MAP_ROW_SIZE = 10; // constant size of the map's row
 int const MAP_COL_SIZE = 15; // constant size of the map's column
 
 int const INITIAL_CREWS = 3;
-double const SPREAD = 0.6;
+int const SPREAD = 60;
 char const TREE = 'T';
 char const ACTIVE = 'F';
 char const BURNED = 'B';
@@ -32,7 +32,6 @@ int menu();
 int getStat(char map[][MAP_COL_SIZE], int rows, int statChar);
 void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows);
 int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows);
-
 
 int main()
 {
@@ -77,7 +76,6 @@ int main()
 
     cout << "National Park Wildfire Simulator" << endl
          << "The fire has started. Protect as much forest as possible!" << endl;
-
     displayMap(map, MAP_ROW_SIZE);
 
     while (!gameOver)
@@ -86,8 +84,11 @@ int main()
         int activeFires = getStat(map, MAP_ROW_SIZE, ACTIVE);
         int burnedAreas = getStat(map, MAP_ROW_SIZE, BURNED);
         int containedFires = getStat(map, MAP_ROW_SIZE, CONTAINED);
+        int newFires = 0;
 
+        
         menuChoice = menu();
+
         if (menuChoice == QUIT)
         {
             gameOver = true;
@@ -111,6 +112,10 @@ int main()
                 case ADVANCE:
                     hoursElapsed += 1;
 
+                    newFires = advanceFire(map, mapCopy, MAP_ROW_SIZE);
+                    cout << newFires << " new tree(s) caught fire during hour " << hoursElapsed << "." << endl;
+                    
+                    displayMap(map, MAP_ROW_SIZE);
                     break;
 
                 case DEPLOY:
@@ -134,6 +139,7 @@ int main()
 void displayMap(char map[][MAP_COL_SIZE], int rows)
 {
     string columnIndexes = "      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14";
+    bool noActive = true;
 
     cout << endl << columnIndexes << endl;
 
@@ -143,17 +149,26 @@ void displayMap(char map[][MAP_COL_SIZE], int rows)
         for (int col = 0; col < MAP_COL_SIZE; col++)
         {
             cout << map[row][col] << "  ";
+
+            if (map[row][col] == ACTIVE)
+            {
+                noActive = false;
+            }
         }
         cout << endl;
     }
-    cout << "T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance\n\n";
+
+    cout << "T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance" << endl;
+
+    if (noActive)
+    cout << "All active fires have been contained!" << endl;
 }
 
 int menu()
 {
     int choice = 0;
 
-    cout << "1. Display Park Map" << endl
+    cout << "\n1. Display Park Map" << endl
          << "2. Advance One Hour" << endl
          << "3. Deploy Fire Crew" << endl
          << "4. Display Statistics" << endl
@@ -200,23 +215,69 @@ void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
     }
 }
 
-int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows, int activeFires)
+int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
 {
     int newFires = 0;
+    int chance = 0;
 
     for (int row = 0; row < rows; row++ )
     {
         for (int col = 0; col < MAP_COL_SIZE; col++)
         {
-            if (mapCopy[row][col] == TREE)
+            if (mapCopy[row][col] == ACTIVE)
             {
+                map[row][col] = BURNED;
 
+                if((row + 1) < MAP_ROW_SIZE && mapCopy[row + 1][col] == TREE)
+                {
+                    chance = rand() % 100;
+
+                    if (chance < SPREAD)
+                    {
+                        map[row + 1][col] = ACTIVE;
+                        newFires += 1;
+                    }
+                }
+
+                if((row - 1) < MAP_ROW_SIZE && mapCopy[row - 1][col] == TREE)
+                {
+                    chance = rand() % 100;
+
+                    if (chance < SPREAD)
+                    {
+                        map[row - 1][col] = ACTIVE;
+                        newFires += 1;
+                    }
+                }
+
+                if((col + 1) < MAP_ROW_SIZE && mapCopy[row][col + 1] == TREE)
+                {
+                    chance = rand() % 100;
+
+                    if (chance < SPREAD)
+                    {
+                        map[row][col + 1] = ACTIVE;
+                        newFires += 1;
+                    }
+                }
+
+                if((col - 1) < MAP_ROW_SIZE && mapCopy[row][col - 1] == TREE)
+                {
+                    chance = rand() % 100;
+
+                    if (chance < SPREAD)
+                    {
+                        map[row][col - 1] = ACTIVE;
+                        newFires += 1;
+                    }
+                }
             }
         }
     }
+
+    copyMap(map, mapCopy, MAP_ROW_SIZE);
+    return newFires;
 }
-
-
 
 
 
