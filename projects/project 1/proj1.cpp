@@ -10,14 +10,40 @@ using namespace std;
 int const MAP_ROW_SIZE = 10; // constant size of the map's row
 int const MAP_COL_SIZE = 15; // constant size of the map's column
 
+int const INITIAL_CREWS = 3;
+double const SPREAD = 0.6;
+char const TREE = 'T';
+char const ACTIVE = 'F';
+char const BURNED = 'B';
+char const CONTAINED = 'X';
+char const WATER = 'W';
+char const MOUNTAIN = 'M';
+char const CLEARING = 'C';
+char const ENTRANCE = 'E';
+
+int const DISPLAY = 1;
+int const ADVANCE = 2;
+int const DEPLOY = 3;
+int const STATISTICS = 4;
+int const QUIT = 5;
+
 void displayMap(char map[][MAP_COL_SIZE], int rows);
-void displayMenu();
+int menu();
+int getStat(char map[][MAP_COL_SIZE], int rows, int statChar);
+void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows);
+int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows);
+
 
 int main()
 {
+    srand(time(NULL));
     ifstream mapFile;
     string filename = "";
     char map[MAP_ROW_SIZE][MAP_COL_SIZE];
+    char mapCopy[MAP_ROW_SIZE][MAP_COL_SIZE];
+    
+    bool gameOver = false;
+    int menuChoice = 0;
 
     // user input for text file name
     cout << "What is the name of the file?" << endl;
@@ -43,13 +69,64 @@ int main()
             }
         }
 
-        mapFile.close();
+    mapFile.close();
+
+    copyMap(map, mapCopy, MAP_ROW_SIZE);
+    int hoursElapsed = 0;
+    int crews = INITIAL_CREWS;
 
     cout << "National Park Wildfire Simulator" << endl
-         << "The fire has started. Protect as much forest as possible!\n\n";
+         << "The fire has started. Protect as much forest as possible!" << endl;
 
     displayMap(map, MAP_ROW_SIZE);
-    
+
+    while (!gameOver)
+    {
+        int treesLeft = getStat(map, MAP_ROW_SIZE, TREE);
+        int activeFires = getStat(map, MAP_ROW_SIZE, ACTIVE);
+        int burnedAreas = getStat(map, MAP_ROW_SIZE, BURNED);
+        int containedFires = getStat(map, MAP_ROW_SIZE, CONTAINED);
+
+        menuChoice = menu();
+        if (menuChoice == QUIT)
+        {
+            gameOver = true;
+            
+            cout << "Final Results" << endl
+                 << "Hours elapsed: " << hoursElapsed << endl
+                 << "Trees remaining: " << treesLeft << endl
+                 << "Active fires: " << activeFires << endl
+                 << "Burned areas: " << burnedAreas << endl
+                 << "Contained Fires: " << containedFires << endl
+                 << "Crews remaining: " << crews << endl;
+        }
+        else
+        {
+            switch (menuChoice)
+            {
+                case DISPLAY:
+                    displayMap(map, MAP_ROW_SIZE);
+                    break;
+
+                case ADVANCE:
+                    hoursElapsed += 1;
+
+                    break;
+
+                case DEPLOY:
+                    break;
+
+                case STATISTICS:
+                    cout << "Hours elapsed: " << hoursElapsed << endl;
+                    cout << "Trees remaining: " << treesLeft << endl;
+                    cout << "Active fires: " << activeFires << endl;
+                    cout << "Burned areas: " << burnedAreas << endl;
+                    cout << "Contained Fires: " << containedFires << endl;
+                    cout << "Crews remaining: " << crews << endl;
+                    break;
+            }
+        }
+    }
 
     return 0;
 }
@@ -58,7 +135,7 @@ void displayMap(char map[][MAP_COL_SIZE], int rows)
 {
     string columnIndexes = "      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14";
 
-    cout << columnIndexes << endl;
+    cout << endl << columnIndexes << endl;
 
     for (int row = 0; row < MAP_ROW_SIZE; row++)
     {
@@ -71,3 +148,87 @@ void displayMap(char map[][MAP_COL_SIZE], int rows)
     }
     cout << "T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance\n\n";
 }
+
+int menu()
+{
+    int choice = 0;
+
+    cout << "1. Display Park Map" << endl
+         << "2. Advance One Hour" << endl
+         << "3. Deploy Fire Crew" << endl
+         << "4. Display Statistics" << endl
+         << "5. Quit" << endl;
+    
+    cout << "Enter your choice: ";
+    cin >> choice;
+    
+    while (choice > QUIT || choice < DISPLAY)
+    {
+        cout << "Enter a number from 1 to 5: ";
+        cin >> choice;
+    }
+    return choice;
+}
+
+int getStat(char map[][MAP_COL_SIZE], int rows, int statChar)
+{
+    int count  = 0;
+
+    for (int row = 0; row < rows; row++)
+    {
+        for (int col = 0; col < MAP_COL_SIZE; col++)
+        {
+            if (map[row][col] == statChar)
+            {
+                count += 1;
+            }
+        }
+
+    }
+
+    return count;
+}
+
+void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
+{
+    for (int row = 0; row < rows; row++ )
+    {
+        for (int col = 0; col < MAP_COL_SIZE; col++)
+        {
+            mapCopy[row][col] = map[row][col];
+        }
+    }
+}
+
+int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows, int activeFires)
+{
+    int newFires = 0;
+
+    for (int row = 0; row < rows; row++ )
+    {
+        for (int col = 0; col < MAP_COL_SIZE; col++)
+        {
+            if (mapCopy[row][col] == TREE)
+            {
+
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
