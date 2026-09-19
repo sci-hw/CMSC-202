@@ -1,3 +1,21 @@
+/*****************************************
+** File: proj1.cpp
+** Project: CMSC 202 Project 1, Fall 2026
+** Author: Somtochi Izugbara
+** Date: 9/18/26
+** Section: 30/34
+** E-mail: sizugba1@gl.umbc.edu
+**
+** This file contains the all contents to Project 1.
+** This program loads a map from a file to simulate
+** a National Park Wildfire. In the simulation the user can
+** advance the wildfire one hour at a time, deploy a limited 
+** number of fire crews, and report statistics about the 
+** condition of the park.
+**
+**
+***********************************************/
+
 #include <iostream>
 #include <ctime>
 #include <string>
@@ -10,24 +28,63 @@ using namespace std;
 int const MAP_ROW_SIZE = 10; // constant size of the map's row
 int const MAP_COL_SIZE = 15; // constant size of the map's column
 
-int const INITIAL_CREWS = 3;
-int const SPREAD = 60;
-char const TREE = 'T';
-char const ACTIVE = 'F';
-char const BURNED = 'B';
-char const CONTAINED = 'X';
+int const INITIAL_CREWS = 3; // inital amount of crews
+int const SPREAD = 60;       // chance of fire to spread
+char const TREE = 'T';       // character representation for trees
+char const ACTIVE = 'F';     // character representation for active fires
+char const BURNED = 'B';     // character representation for burned trees
+char const CONTAINED = 'X';  // character representation for contained fires
 
-int const DISPLAY = 1;
-int const ADVANCE = 2;
-int const DEPLOY = 3;
-int const STATISTICS = 4;
-int const QUIT = 5;
+int const DISPLAY = 1;       // num for display park map menu choice        
+int const ADVANCE = 2;       // num for advance one hour menu choice
+int const DEPLOY = 3;        // num for deploy fire crew menu choice
+int const STATISTICS = 4;    // num for display statistics menu choice
+int const QUIT = 5;          // num for quit menu choice
 
+//-------------------------------------------------------
+// Name: displayMap
+// PreCondition: The map is loaded
+// PostCondition: Shows the map's current contents neatly
+//---------------------------------------------------------
 void displayMap(char map[][MAP_COL_SIZE], int rows);
+
+//-------------------------------------------------------
+// Name: menu
+// PreCondition: None
+// PostCondition: Shows the user's menu options and
+//                returns the user's menu choice  
+//---------------------------------------------------------
 int menu();
+
+//-------------------------------------------------------
+// Name: getStat
+// PreCondition: The map is loaded
+// PostCondition: Returns the statistic of a chosen
+//                figure from the map  
+//---------------------------------------------------------
 int getStat(char map[][MAP_COL_SIZE], int rows, int statChar);
+
+//-------------------------------------------------------
+// Name: copyMap
+// PreCondition: The map is loaded
+// PostCondition: Duplicates the map
+//---------------------------------------------------------
 void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows);
+
+//-------------------------------------------------------
+// Name: advanceFire
+// PreCondition: The map is loaded
+// PostCondition: Spreads the fire if able to
+//                and returns any new fires started  
+//---------------------------------------------------------
 int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows);
+
+//-------------------------------------------------------
+// Name: deployCrew
+// PreCondition: The map is loaded
+// PostCondition: Contains a fire if possible, returning 
+//                true, if not, it returns false  
+//---------------------------------------------------------
 bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows, int crews);
 
 int main()
@@ -38,7 +95,7 @@ int main()
     char map[MAP_ROW_SIZE][MAP_COL_SIZE];
     char mapCopy[MAP_ROW_SIZE][MAP_COL_SIZE];
     
-    bool gameOver = false;
+    bool gameOver = false; // boolean to check the game's state
     int menuChoice = 0;
 
     // user input for text file name
@@ -57,6 +114,7 @@ int main()
         mapFile.open(filename);
     }
 
+    // loads text file's contents into an array
     for (int row = 0; row < MAP_ROW_SIZE; row++)
         {
             for (int col = 0; col < MAP_COL_SIZE; col++)
@@ -67,26 +125,29 @@ int main()
 
     mapFile.close();
 
-    copyMap(map, mapCopy, MAP_ROW_SIZE);
+    copyMap(map, mapCopy, MAP_ROW_SIZE); // makes a duplicate of the map
     int hoursElapsed = 0;
     int crews = INITIAL_CREWS;
-    bool validDeploymet;
+    bool validDeploymet = false; // initial bool for when a crew is deployed
 
     cout << "National Park Wildfire Simulator" << endl
          << "The fire has started. Protect as much forest as possible!" << endl;
     displayMap(map, MAP_ROW_SIZE);
 
+    // while loop loops over the menu options until the user chooses to exit
+    // whether or not the game can continue being played
     while (!gameOver)
     {
+        // updates the statistics from the map each loop
         int treesLeft = getStat(map, MAP_ROW_SIZE, TREE);
         int activeFires = getStat(map, MAP_ROW_SIZE, ACTIVE);
         int burnedAreas = getStat(map, MAP_ROW_SIZE, BURNED);
         int containedFires = getStat(map, MAP_ROW_SIZE, CONTAINED);
-        int newFires = 0;
+        int newFires = 0; // resets any new fires each loop
 
+        menuChoice = menu(); // displays the menu choices each loop
         
-        menuChoice = menu();
-
+        // will exit the while loop and display final statistics
         if (menuChoice == QUIT)
         {
             gameOver = true;
@@ -101,6 +162,7 @@ int main()
         }
         else
         {
+            // all other menu options
             switch (menuChoice)
             {
                 case DISPLAY:
@@ -110,15 +172,16 @@ int main()
                 case ADVANCE:
                     hoursElapsed += 1;
 
-                    newFires = advanceFire(map, mapCopy, MAP_ROW_SIZE);
+                    newFires = advanceFire(map, mapCopy, MAP_ROW_SIZE); // function adds to new fires if they were any
                     cout << newFires << " new tree(s) caught fire during hour " << hoursElapsed << "." << endl;
                     
-                    displayMap(map, MAP_ROW_SIZE);
+                    displayMap(map, MAP_ROW_SIZE); 
                     break;
 
                 case DEPLOY:
-                    validDeploymet = deployCrew(map, mapCopy, MAP_ROW_SIZE, crews);
+                    validDeploymet = deployCrew(map, mapCopy, MAP_ROW_SIZE, crews); // bool to see if a crew put out a fire
 
+                    // only removes a crew if they successfully took out a fire
                     if (validDeploymet)
                     {
                         crews -= 1;
@@ -126,6 +189,7 @@ int main()
                     break;
 
                 case STATISTICS:
+                    // displays statistics
                     cout << "Hours elapsed: " << hoursElapsed << endl;
                     cout << "Trees remaining: " << treesLeft << endl;
                     cout << "Active fires: " << activeFires << endl;
@@ -140,6 +204,8 @@ int main()
     return 0;
 }
 
+// displayMap
+// Given map array, displays formatted map
 void displayMap(char map[][MAP_COL_SIZE], int rows)
 {
     string columnIndexes = "      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14";
@@ -168,6 +234,8 @@ void displayMap(char map[][MAP_COL_SIZE], int rows)
     cout << "All active fires have been contained!" << endl;
 }
 
+// menu
+// Displays menu and returns menu choice
 int menu()
 {
     int choice = 0;
@@ -189,6 +257,8 @@ int menu()
     return choice;
 }
 
+// getStat
+// Given map array, returns data from map
 int getStat(char map[][MAP_COL_SIZE], int rows, int statChar)
 {
     int count  = 0;
@@ -208,6 +278,8 @@ int getStat(char map[][MAP_COL_SIZE], int rows, int statChar)
     return count;
 }
 
+// copyMap
+// Given map and copy map array, duplicates map to copy map
 void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
 {
     for (int row = 0; row < rows; row++ )
@@ -219,6 +291,9 @@ void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
     }
 }
 
+// advanceFire
+// Given map and copy map array, spreads fire
+// and returns any new fires spread
 int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
 {
     int newFires = 0;
@@ -283,6 +358,8 @@ int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
     return newFires;
 }
 
+// deployCrew
+// Given map and copy map array, attempts to contain an active fire
 bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows, int crews)
 {
     int deployRow = 0;
