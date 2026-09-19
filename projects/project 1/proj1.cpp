@@ -208,18 +208,20 @@ int main()
 // Given map array, displays formatted map
 void displayMap(char map[][MAP_COL_SIZE], int rows)
 {
-    string columnIndexes = "      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14";
-    bool noActive = true;
+    string columnIndexes = "      0  1  2  3  4  5  6  7  8  9 10 11 12 13 14"; // column indexes
+    bool noActive = true; // checks if any fires are active
 
     cout << endl << columnIndexes << endl;
 
+    // nested for loop to loop through array
     for (int row = 0; row < MAP_ROW_SIZE; row++)
     {
-        cout << "  " << row << "   ";
+        cout << "  " << row << "   "; // row indexes
         for (int col = 0; col < MAP_COL_SIZE; col++)
         {
-            cout << map[row][col] << "  ";
+            cout << map[row][col] << "  "; // displays the content of that array index
 
+            // checks if they are any active fires
             if (map[row][col] == ACTIVE)
             {
                 noActive = false;
@@ -228,8 +230,9 @@ void displayMap(char map[][MAP_COL_SIZE], int rows)
         cout << endl;
     }
 
-    cout << "T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance" << endl;
+    cout << "T=Tree F=Fire B=Burned X=Contained W=Water M=Mountain C=Clearing E=Entrance" << endl; // map legend
 
+    // display message if they are no more active fires
     if (noActive)
     cout << "All active fires have been contained!" << endl;
 }
@@ -240,6 +243,7 @@ int menu()
 {
     int choice = 0;
 
+    // menu choices
     cout << "\n1. Display Park Map" << endl
          << "2. Advance One Hour" << endl
          << "3. Deploy Fire Crew" << endl
@@ -249,6 +253,7 @@ int menu()
     cout << "Enter your choice: ";
     cin >> choice;
     
+    // bounds checking for user input
     while (choice > QUIT || choice < DISPLAY)
     {
         cout << "Enter a number from 1 to 5: ";
@@ -263,16 +268,18 @@ int getStat(char map[][MAP_COL_SIZE], int rows, int statChar)
 {
     int count  = 0;
 
+    // nested for loop to loop through array
     for (int row = 0; row < rows; row++)
     {
         for (int col = 0; col < MAP_COL_SIZE; col++)
         {
+            // increments data for chosen statChar
+            // if it matches the current map icon
             if (map[row][col] == statChar)
             {
                 count += 1;
             }
         }
-
     }
 
     return count;
@@ -286,6 +293,8 @@ void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
     {
         for (int col = 0; col < MAP_COL_SIZE; col++)
         {
+            // sets the same index of the copy
+            // equal to the contents of the original 
             mapCopy[row][col] = map[row][col];
         }
     }
@@ -297,27 +306,31 @@ void copyMap(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
 int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows)
 {
     int newFires = 0;
-    int chance = 0;
+    int chance = 0; // initialization of random number
 
+    // nested for loop to loop through array
     for (int row = 0; row < rows; row++ )
     {
         for (int col = 0; col < MAP_COL_SIZE; col++)
         {
+            // checks if the position is an active fire on copy map
             if (mapCopy[row][col] == ACTIVE)
             {
-                map[row][col] = BURNED;
+                map[row][col] = BURNED; // updates original map
 
+                // checks position below if its a tree on copy map
                 if((row + 1) < MAP_ROW_SIZE && mapCopy[row + 1][col] == TREE)
                 {
                     chance = rand() % 100;
 
-                    if (chance < SPREAD)
+                    if (chance < SPREAD) // evaluates 60% chance
                     {
-                        map[row + 1][col] = ACTIVE;
+                        map[row + 1][col] = ACTIVE; // converts tree to an active fire on original map
                         newFires += 1;
                     }
                 }
 
+                // checks position above if its a tree on copy map
                 if((row - 1) < MAP_ROW_SIZE && mapCopy[row - 1][col] == TREE)
                 {
                     chance = rand() % 100;
@@ -329,6 +342,7 @@ int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
                     }
                 }
 
+                // checks right-hand position if its a tree on copy map
                 if((col + 1) < MAP_ROW_SIZE && mapCopy[row][col + 1] == TREE)
                 {
                     chance = rand() % 100;
@@ -340,6 +354,7 @@ int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
                     }
                 }
 
+                // checks left-hand position if its a tree
                 if((col - 1) < MAP_ROW_SIZE && mapCopy[row][col - 1] == TREE)
                 {
                     chance = rand() % 100;
@@ -354,7 +369,7 @@ int advanceFire(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
         }
     }
 
-    copyMap(map, mapCopy, MAP_ROW_SIZE);
+    copyMap(map, mapCopy, MAP_ROW_SIZE); // updates copy map
     return newFires;
 }
 
@@ -365,6 +380,7 @@ bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
     int deployRow = 0;
     int deployCol = 0;
 
+    // returns if no crews are available
     if (crews == 0)
     {
         cout << "No more crews available" << endl;
@@ -374,6 +390,7 @@ bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
     cout << "Enter a row: ";
     cin >> deployRow;
 
+    // validates row size
     while (deployRow < 0 || deployRow >= MAP_ROW_SIZE)
     {
         cout << "Enter a number from 0 to 9: ";
@@ -383,14 +400,17 @@ bool deployCrew(char map[][MAP_COL_SIZE], char mapCopy[][MAP_COL_SIZE], int rows
     cout << "Enter a column: ";
     cin >> deployCol;
 
+    // validates column size
     while (deployCol < 0 || deployCol >= MAP_COL_SIZE)
     {
         cout << "Enter a number from 0 to 14: ";
         cin >> deployCol;
     }
 
+    // checks if user's coordinates contain an active fire
     if (map[deployRow][deployCol] == ACTIVE)
     {
+        // contains fire and returns true
         map[deployRow][deployCol] = CONTAINED;
         cout << "The fire at ("<< deployRow << ", " << deployCol << ") was contained." << endl;
         copyMap(map, mapCopy, MAP_ROW_SIZE);
