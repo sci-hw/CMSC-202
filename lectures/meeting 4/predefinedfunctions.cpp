@@ -4,15 +4,23 @@ using namespace std;
 
 int main()
 {
-    int base = 0;
-    int exponent = 0;
 
-    cout << "What is the base?" << endl;
-    cin >> base;
-    cout << "Ehat is the exponent?" << endl;
-    cin >> exponent;
+    int a = 5;  
 
-    cout << "base " << base << " raised to the power of " << exponent << " is " << pow(base,exponent) << endl;
+    int b = 10;  
+
+    int* c = &a;  
+
+    c = &b;  
+
+    *c = 20;
+
+
+
+    cout << a << " " << b << endl; 
 
     return 0;
+
+
+
 }
