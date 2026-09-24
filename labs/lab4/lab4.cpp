@@ -11,14 +11,18 @@ using namespace std;
 
 // Using 101 for initial min value ensures that
 // the first valid score entered becomes new min.
+const double INITIAL_MIN = 101;
 
 // Using -1 for initial max value ensures that
 // the first valid score entered becomes new max.
+const double INITIAL_MAX = -1;
 
 
 // Function Prototypes (Write for updateMinScore and updateMaxScore)
 // NOTE: Both functions shall be void functions (return nothing)
 // ****Write prototypes for updateMinScore and updateMaxScore here****
+void updateMinScore(double &min, double &curr);
+void updateMaxScore(double *max, double *curr );
 
 
 // Main function - PROVIDED
@@ -64,11 +68,23 @@ int main(){
 // Both current minScore and the user's input, currScore, are passed
 // by reference. Update minScore the min of the two.
 // Validate that the currScore is between 0 and 100
-
-
+void updateMinScore(double& min, double& curr)
+{
+  if (curr < INITIAL_MIN && curr > INITIAL_MAX && curr < min)
+  {
+    min = curr;
+  }
+}
 
 // ****Write updateMaxScore function HERE****
 // Both the current maxScore and the user's input, currScore, are passed
 // as pointers. Update maxScore with the max of the two.
 // Validate that the currScore is between 0 and 100
+void updateMaxScore(double *max, double *curr )
+{
+  if (*curr > INITIAL_MAX && *curr < INITIAL_MIN && *curr > *max)
+  {
+    *max = *curr;
+  }
+}
 
