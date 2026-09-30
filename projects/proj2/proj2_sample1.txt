@@ -1,0 +1,477 @@
+Welcome to the National Park Operations Manager!
+Enter ranger data file: proj2_rangers.txt
+5 rangers loaded.
+Enter task data file: proj2_tasks.txt
+6 tasks loaded.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 0
+Invalid choice.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 7
+Invalid choice.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 1
+
+Park Rangers
+------------
+1. Alice Morgan | Specialty: Wildlife | Experience: 5 years | Hours: 0/20
+2. Ben Carter | Specialty: Trails | Experience: 3 years | Hours: 0/16
+3. Carla Ruiz | Specialty: Visitor Services | Experience: 4 years | Hours: 0/18
+4. David Kim | Specialty: Wildlife | Experience: 2 years | Hours: 0/12
+5. Emily Foster | Specialty: Trails | Experience: 6 years | Hours: 0/24
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 2
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Status: Unassigned
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Status: Unassigned
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 3
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Status: Unassigned
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Status: Unassigned
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+Select a task number: 1
+
+Park Rangers
+------------
+1. Alice Morgan | Specialty: Wildlife | Experience: 5 years | Hours: 0/20
+2. Ben Carter | Specialty: Trails | Experience: 3 years | Hours: 0/16
+3. Carla Ruiz | Specialty: Visitor Services | Experience: 4 years | Hours: 0/18
+4. David Kim | Specialty: Wildlife | Experience: 2 years | Hours: 0/12
+5. Emily Foster | Specialty: Trails | Experience: 6 years | Hours: 0/24
+
+Select a ranger number: 2
+Task assigned successfully.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 3
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Assigned to: Ben Carter
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Status: Unassigned
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+Select a task number: 3
+
+Park Rangers
+------------
+1. Alice Morgan | Specialty: Wildlife | Experience: 5 years | Hours: 0/20
+2. Ben Carter | Specialty: Trails | Experience: 3 years | Hours: 3/16
+3. Carla Ruiz | Specialty: Visitor Services | Experience: 4 years | Hours: 0/18
+4. David Kim | Specialty: Wildlife | Experience: 2 years | Hours: 0/12
+5. Emily Foster | Specialty: Trails | Experience: 6 years | Hours: 0/24
+
+Select a ranger number: 5
+That ranger does not have the required specialty.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 3
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Assigned to: Ben Carter
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Status: Unassigned
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+Select a task number: 2
+
+Park Rangers
+------------
+1. Alice Morgan | Specialty: Wildlife | Experience: 5 years | Hours: 0/20
+2. Ben Carter | Specialty: Trails | Experience: 3 years | Hours: 3/16
+3. Carla Ruiz | Specialty: Visitor Services | Experience: 4 years | Hours: 0/18
+4. David Kim | Specialty: Wildlife | Experience: 2 years | Hours: 0/12
+5. Emily Foster | Specialty: Trails | Experience: 6 years | Hours: 0/24
+
+Select a ranger number: 4
+Task assigned successfully.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 3
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Assigned to: Ben Carter
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+Select a task number: 1
+That task is already assigned.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 5
+
+Park Statistics
+---------------
+Total Rangers: 5
+Total Tasks: 6
+Currently Assigned Tasks: 2
+Completed Tasks: 0
+Total Ranger Hours Available: 90
+Current Ranger Hours Assigned: 5
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 4
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Assigned to: Ben Carter
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+Select a task number to complete: 5
+That task has not been assigned.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 4
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Assigned to: Ben Carter
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+Select a task number to complete: 7
+Invalid task selection.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 4
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Assigned to: Ben Carter
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+Select a task number to complete: 1
+Task completed successfully.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 5
+
+Park Statistics
+---------------
+Total Rangers: 5
+Total Tasks: 6
+Currently Assigned Tasks: 1
+Completed Tasks: 1
+Total Ranger Hours Available: 90
+Current Ranger Hours Assigned: 2
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 2
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Status: Completed
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 3
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Status: Completed
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Status: Unassigned
+
+Select a task number: 6
+
+Park Rangers
+------------
+1. Alice Morgan | Specialty: Wildlife | Experience: 5 years | Hours: 0/20
+2. Ben Carter | Specialty: Trails | Experience: 3 years | Hours: 0/16
+3. Carla Ruiz | Specialty: Visitor Services | Experience: 4 years | Hours: 0/18
+4. David Kim | Specialty: Wildlife | Experience: 2 years | Hours: 2/12
+5. Emily Foster | Specialty: Trails | Experience: 6 years | Hours: 0/24
+
+Select a ranger number: 3
+Task assigned successfully.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 3
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Status: Completed
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Unassigned
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Assigned to: Carla Ruiz
+
+Select a task number: 3
+
+Park Rangers
+------------
+1. Alice Morgan | Specialty: Wildlife | Experience: 5 years | Hours: 0/20
+2. Ben Carter | Specialty: Trails | Experience: 3 years | Hours: 0/16
+3. Carla Ruiz | Specialty: Visitor Services | Experience: 4 years | Hours: 3/18
+4. David Kim | Specialty: Wildlife | Experience: 2 years | Hours: 2/12
+5. Emily Foster | Specialty: Trails | Experience: 6 years | Hours: 0/24
+
+Select a ranger number: 3
+Task assigned successfully.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 5
+
+Park Statistics
+---------------
+Total Rangers: 5
+Total Tasks: 6
+Currently Assigned Tasks: 3
+Completed Tasks: 1
+Total Ranger Hours Available: 90
+Current Ranger Hours Assigned: 9
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 4
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Status: Completed
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Assigned to: Carla Ruiz
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Assigned to: Carla Ruiz
+
+Select a task number to complete: 3
+Task completed successfully.
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 5
+
+Park Statistics
+---------------
+Total Rangers: 5
+Total Tasks: 6
+Currently Assigned Tasks: 2
+Completed Tasks: 2
+Total Ranger Hours Available: 90
+Current Ranger Hours Assigned: 5
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 1
+
+Park Rangers
+------------
+1. Alice Morgan | Specialty: Wildlife | Experience: 5 years | Hours: 0/20
+2. Ben Carter | Specialty: Trails | Experience: 3 years | Hours: 0/16
+3. Carla Ruiz | Specialty: Visitor Services | Experience: 4 years | Hours: 3/18
+4. David Kim | Specialty: Wildlife | Experience: 2 years | Hours: 2/12
+5. Emily Foster | Specialty: Trails | Experience: 6 years | Hours: 0/24
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 2
+
+Park Tasks
+----------
+1. Repair trail sign | Specialty: Trails | Hours: 3 | Priority: 2 | Status: Completed
+2. Check wildlife camera | Specialty: Wildlife | Hours: 2 | Priority: 1 | Assigned to: David Kim
+3. Lead visitor hike | Specialty: Visitor Services | Hours: 4 | Priority: 2 | Status: Completed
+4. Clear fallen branches | Specialty: Trails | Hours: 5 | Priority: 3 | Status: Unassigned
+5. Inspect nesting area | Specialty: Wildlife | Hours: 3 | Priority: 2 | Status: Unassigned
+6. Staff information desk | Specialty: Visitor Services | Hours: 3 | Priority: 1 | Assigned to: Carla Ruiz
+
+National Park Operations Manager
+--------------------------------
+1. Display Rangers
+2. Display Tasks
+3. Assign Ranger to Task
+4. Complete Task
+5. Display Park Statistics
+6. Quit
+Enter choice: 6
+Goodbye!
