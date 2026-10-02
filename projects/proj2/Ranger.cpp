@@ -48,11 +48,14 @@ void Ranger::SetHoursAssigned(int hours)
 
 bool Ranger::CanWork(int hours)
 {
-
+    if (hours > m_hoursAssigned)
+    {
+        return true;
+    }
+    return false;
 }
 
 void Ranger::DisplayRanger()
 {
-
-
+    cout << m_name << " | Specialty: " << m_specialty << " | Experience: " << m_experience << " | Hours: " << m_hoursAssigned << "/" << m_hoursAvailable << endl;
 }
