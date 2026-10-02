@@ -15,6 +15,8 @@ void ParkManager::LoadRangers(string fileName)
         getline(rangerFile, experience, '|');
         getline(rangerFile, hoursAvailable);
 
+        
+
         m_rangers.push_back(Ranger(name, specialty, stoi(experience), stoi(hoursAvailable)));
     }
     rangerFile.close();
@@ -65,18 +67,19 @@ void ParkManager::AssignTask()
 
     cout << "Select a task number: ";
     cin >> taskChoice;
+    int taskChoiceIndex = taskChoice - 1;
 
     DisplayTasks();
 
-    if (taskChoice - 1 >= m_tasks.size() || taskChoice - 1 < 0)
+    if (taskChoiceIndex >= m_tasks.size() || taskChoiceIndex < 0)
     {
         cout << "Invalid task selection" << endl;
     }
-    else if (m_tasks.at(taskChoice - 1).GetAssigned() == true)
+    else if (m_tasks.at(taskChoiceIndex).GetAssigned() == true)
     {
         cout << "That task is already assigned" <<  endl;
     }
-    else if (m_tasks.at(taskChoice - 1).GetCompleted() == true)
+    else if (m_tasks.at(taskChoiceIndex).GetCompleted() == true)
     {
         cout << "That task is already completed" << endl;
     }
@@ -86,29 +89,82 @@ void ParkManager::AssignTask()
         
         cout << "Select a ranger number: ";
         cin >> rangerChoice;
+        int rangerChoiceIndex = rangerChoice - 1;
 
-        if (rangerChoice - 1 >= m_rangers.size() || rangerChoice - 1 < 0)
+        if (rangerChoiceIndex >= m_rangers.size() || rangerChoiceIndex < 0)
         {
-            cout << "Invalid ranger selection" << endl;
+            cout << "Invalid ranger selection." << endl;
         }
-        else if (m_rangers.at(rangerChoice - 1).CanWork(m_rangers.at(rangerChoice - 1).GetHoursAvailable()) == false)
+        else if (m_rangers.at(rangerChoiceIndex).CanWork(m_rangers.at(rangerChoiceIndex).GetHoursAvailable()) == false)
         {
-            cout << "Ranger does not have available hours" << endl;
-
+            cout << "Ranger does not have any more available hours." << endl;
         }
-
-        
+        else if (m_rangers.at(rangerChoiceIndex).GetSpecialty() != m_tasks.at(rangerChoiceIndex).GetSpecialty())
+        {
+            cout << "Ranger does not fit the task." << endl;
+        }
+        else
+        {
+            int hoursAssigned = m_tasks.at(taskChoiceIndex).GetHours();
+            string rangerName = m_rangers.at(rangerChoiceIndex).GetName();
+            
+            m_tasks.at(taskChoiceIndex).AssignRanger(rangerName);
+            m_rangers.at(rangerChoiceIndex).SetHoursAssigned(hoursAssigned);
+            cout << "Task assigned successfully." << endl;
+        }
     }
 }
 
 void ParkManager::CompleteTask()
 {
+    int taskChoice;
+    DisplayTasks();
 
+    cout << "Select a task number to complete: ";
+    cin >> taskChoice;
+    int taskChoiceIndex = taskChoice - 1;
+
+    if (taskChoiceIndex >= m_tasks.size() || taskChoiceIndex < 0)
+    {
+        cout << "Invalid task selection.";
+    }
+    else if (!m_tasks.at(taskChoiceIndex).GetAssigned())
+    {
+        cout << "That task has not been assigned." << endl;
+    }
+    else
+    {
+        m_tasks.at(taskChoiceIndex).CompleteTask();
+        cout << "Task completed successfully." << endl;
+    }
 }
 
 void ParkManager::DisplayStatistics()
 {
+    int totalRanger = m_rangers.size();
+    int totalTasks = m_tasks.size();
+    int assignedTasks = 0;
+    int completedTasks = 0;
+    int rangerHoursAvailable = 0;
+    int currRangerHours = 0;
 
+    for (unsigned int i = 0; i < m_tasks.size(); i++)
+    {
+        if (m_tasks.at(i).GetAssigned())
+        {
+            assignedTasks++;
+        }
+        if (m_tasks.at(i).GetCompleted())
+        {
+            completedTasks++;
+        }
+    }
+
+    for (unsigned int i = 0; i < m_rangers.size(); i++)
+    {
+        rangerHoursAvailable += m_rangers.at(i).GetHoursAvailable();
+        currRangerHours += m_rangers.at(i).GetHoursAssigned();
+    }
 }
 
 void ParkManager::MainMenu()
