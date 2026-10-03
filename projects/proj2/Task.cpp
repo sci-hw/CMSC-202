@@ -6,6 +6,9 @@ Task::Task()
     m_specialty = "";
     m_hours = 0;
     m_priority = 0;
+    m_assigned = false;
+    m_completed = false;
+    m_rangerName = "";
 }
 
 Task::Task(string description, string specialty, int hours, int priority)
@@ -14,6 +17,9 @@ Task::Task(string description, string specialty, int hours, int priority)
     m_specialty = specialty;
     m_hours = hours;
     m_priority = priority;
+    m_assigned = false;
+    m_completed = false;
+    m_rangerName = "";
 }
 
 string Task::GetDescription()
@@ -60,15 +66,16 @@ void Task::AssignRanger(string rangerName)
 void Task::CompleteTask()
 {
     m_completed = true;
+    m_assigned = false;
 }
 
 void Task::DisplayTask()
 {
-    cout << m_description << " | Specialty: " << m_specialty << " | Hours: " << m_hours << " | Priority: " << m_priority << " | Status: ";
+    cout << m_description << " | Specialty: " << m_specialty << " | Hours: " << m_hours << " | Priority: " << m_priority << " | ";
     
-    if (m_assigned && m_completed)
+    if (m_completed)
     {
-        cout << "Completed" << endl;
+        cout << "Status: Completed" << endl;
     }
     else if (m_assigned)
     {
@@ -76,6 +83,6 @@ void Task::DisplayTask()
     }
     else if (!m_assigned)
     {
-        cout << "Unassigned" << endl;
+        cout << "Status: Unassigned" << endl;
     }
 }

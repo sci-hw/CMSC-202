@@ -21,7 +21,7 @@ int main ()
     a.DisplayRanger();
 
     b.DisplayTasks();
-    
+
     return 0;
 }
 

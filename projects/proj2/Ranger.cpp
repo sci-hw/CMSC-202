@@ -6,6 +6,7 @@ Ranger::Ranger()
     m_specialty = "";
     m_experience = 0;
     m_hoursAvailable = 0;
+    m_hoursAssigned = 0;
 }
 
 Ranger::Ranger(string name, string specialty, int experience, int hoursAvailable)
@@ -14,6 +15,7 @@ Ranger::Ranger(string name, string specialty, int experience, int hoursAvailable
     m_specialty = specialty;
     m_experience = experience;
     m_hoursAvailable = hoursAvailable;
+    m_hoursAssigned = 0;
 }
 
 string Ranger::GetName()
@@ -48,7 +50,7 @@ void Ranger::SetHoursAssigned(int hours)
 
 bool Ranger::CanWork(int hours)
 {
-    if (hours > m_hoursAssigned)
+    if (hours + m_hoursAssigned  <= m_hoursAvailable)
     {
         return true;
     }
@@ -57,5 +59,5 @@ bool Ranger::CanWork(int hours)
 
 void Ranger::DisplayRanger()
 {
-    cout << m_name << " | Specialty: " << m_specialty << " | Experience: " << m_experience << " | Hours: " << m_hoursAssigned << "/" << m_hoursAvailable << endl;
+    cout << m_name << " | Specialty: " << m_specialty << " | Experience: " << m_experience << " years | Hours: " << m_hoursAssigned << "/" << m_hoursAvailable << endl;
 }

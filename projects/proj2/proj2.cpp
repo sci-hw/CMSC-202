@@ -20,10 +20,11 @@ int main() {
     cout << "Enter ranger data file: ";
     cin >> rangerFile;
 
+    park.LoadRangers(rangerFile); //Loads the rangers
+
     cout << "Enter task data file: ";
     cin >> taskFile;
 
-    park.LoadRangers(rangerFile); //Loads the rangers
     park.LoadTasks(taskFile); //Loads the tasks
 
     park.MainMenu(); //Runs the main menu

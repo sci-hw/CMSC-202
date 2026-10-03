@@ -1,0 +1,4 @@
+Task A|Wildlife|3|1
+Task B|Wildlife|3|1
+Task C|Wildlife|2|1
+Task D|Trails|4|1
