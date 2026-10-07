@@ -1,2 +1,0 @@
-Test Ranger|Wildlife|1|5
-Second Ranger|Trails|2|10
