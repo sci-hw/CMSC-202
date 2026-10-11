@@ -2,9 +2,9 @@
 /*****************************************************************
  ** File: lab7.cpp
  ** Project: CMSC 202 Lab 7, Fall 2026
- ** Author: [YOUR NAME]
- ** Date:
- ** E-mail:
+ ** Author: Somtochi Izugbara
+ ** Date: 10/10/2026
+ ** E-mail: sizugba1@umbc.edu
  **
  ** This file contains the driver code for lab 7. It inserts
  ** items into the linked list.

@@ -1,8 +1,8 @@
 /*****************************************************************
  ** File: BingeList.h
  ** Project: CMSC 202 Lab 7, Fall 2026
- ** Author: [YOUR NAME]
- ** Date:
+ ** Author: Somtochi Izugbara
+ ** Date: 10/10/2026
  ** E-mail:
  **
  ** This file contains the struct for the nodes in the linked list
