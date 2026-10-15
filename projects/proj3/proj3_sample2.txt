@@ -1,0 +1,193 @@
+Welcome to TRAIN DEFENSE!
+Train must travel successfully 10 miles through hostile territory.
+
+Distance: 0/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+You discover an abandoned train car:
+Long Haul Tanker (Fuel) - Health: 80, Fuel: 50
+Attach it to your train? (1 = yes, 2 = no): 1
+Insert at which position? 2-4: 2
+Long Haul Tanker was added to the train.
+
+Distance: 1/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 4 fuel to move.
+You discover an abandoned train car:
+Long Haul Tanker (Fuel) - Health: 80, Fuel: 50
+Attach it to your train? (1 = yes, 2 = no): 1
+Insert at which position? 2-5: 3
+Long Haul Tanker was added to the train.
+
+Distance: 2/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Long Haul Tanker (Fuel) - Health: 80, Fuel: 46
+3. Long Haul Tanker (Fuel) - Health: 80, Fuel: 50
+4. Fuel Tanker (Fuel) - Health: 65, Fuel: 17
+5. Steel Caboose (Defense) - Health: 80, Fuel: 0
+
+Distance: 2/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 5 fuel to move.
+You discover an abandoned train car:
+Cargo Queen (Fuel) - Health: 75, Fuel: 60
+Attach it to your train? (1 = yes, 2 = no): 1
+Insert at which position? 2-6: 2
+Cargo Queen was added to the train.
+
+Distance: 3/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 6 fuel to move.
+BANDIT ATTACK!
+Bandits attack Fuel Tanker for 20 base damage.
+Fuel Tanker now has 45 health.
+
+Distance: 4/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 6 fuel to move.
+BANDIT ATTACK!
+Bandits attack Cargo Queen for 15 base damage.
+Cargo Queen now has 60 health.
+
+Distance: 5/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 6 fuel to move.
+You discover an abandoned train car:
+Long Haul Tanker (Fuel) - Health: 80, Fuel: 50
+Attach it to your train? (1 = yes, 2 = no): 1
+Insert at which position? 2-7: 3
+Long Haul Tanker was added to the train.
+
+Distance: 6/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Cargo Queen (Fuel) - Health: 60, Fuel: 42
+3. Long Haul Tanker (Fuel) - Health: 80, Fuel: 50
+4. Long Haul Tanker (Fuel) - Health: 80, Fuel: 41
+5. Long Haul Tanker (Fuel) - Health: 80, Fuel: 50
+6. Fuel Tanker (Fuel) - Health: 45, Fuel: 17
+7. Steel Caboose (Defense) - Health: 80, Fuel: 0
+
+Distance: 6/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 7 fuel to move.
+The journey is quiet. No problems this mile.
+
+Distance: 7/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 7 fuel to move.
+BANDIT ATTACK!
+Bandits attack Long Haul Tanker for 15 base damage.
+Long Haul Tanker now has 65 health.
+
+Distance: 8/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 7 fuel to move.
+MECHANICAL FAILURE!
+Steel Caboose suffers a mechanical failure.
+Steel Caboose now has 67 health.
+
+Distance: 9/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 7 fuel to move.
+MECHANICAL FAILURE!
+Iron Horse suffers a mechanical failure.
+Iron Horse now has 86 health.
+
+You reached the safe zone with your train intact!
+Mission accomplished.

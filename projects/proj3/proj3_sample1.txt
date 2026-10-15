@@ -1,0 +1,303 @@
+Welcome to TRAIN DEFENSE!
+Train must travel successfully 10 miles through hostile territory.
+
+Distance: 0/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 0
+Please enter a value from 1 to 7: 8
+Please enter a value from 1 to 7: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Fuel Tanker (Fuel) - Health: 65, Fuel: 20
+3. Steel Caboose (Defense) - Health: 80, Fuel: 0
+
+Distance: 0/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+BANDIT ATTACK!
+Bandits attack Fuel Tanker for 26 base damage.
+Fuel Tanker now has 39 health.
+
+Distance: 1/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 3
+Available Train Cars:
+1. Steel Wall (Defense) - Health: 95, Fuel: 0
+2. Reinforced Alloy (Defense) - Health: 90, Fuel: 0
+3. Iron Shield (Defense) - Health: 85, Fuel: 0
+4. Long Haul Tanker (Fuel) - Health: 80, Fuel: 50
+5. Cargo Queen (Fuel) - Health: 75, Fuel: 60
+6. Black Diamond (Fuel) - Health: 65, Fuel: 40
+Choose a train car: 6
+Insert at which position? 2-4: 1
+Please enter a value from 2 to 4: 4
+Black Diamond was added.
+
+Distance: 1/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Fuel Tanker (Fuel) - Health: 39, Fuel: 17
+3. Steel Caboose (Defense) - Health: 80, Fuel: 0
+4. Black Diamond (Fuel) - Health: 65, Fuel: 40
+
+Distance: 1/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 4
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Fuel Tanker (Fuel) - Health: 39, Fuel: 17
+3. Steel Caboose (Defense) - Health: 80, Fuel: 0
+4. Black Diamond (Fuel) - Health: 65, Fuel: 40
+Which non-engine car would you like to move? 4
+Move it to which position? 2
+Train reorganized successfully.
+
+Distance: 1/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Black Diamond (Fuel) - Health: 65, Fuel: 40
+3. Fuel Tanker (Fuel) - Health: 39, Fuel: 17
+4. Steel Caboose (Defense) - Health: 80, Fuel: 0
+
+Distance: 1/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 5
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Black Diamond (Fuel) - Health: 65, Fuel: 40
+3. Fuel Tanker (Fuel) - Health: 39, Fuel: 17
+4. Steel Caboose (Defense) - Health: 80, Fuel: 0
+Which non-engine car would you like to remove? 4
+Steel Caboose was removed from the train.
+
+Distance: 1/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 6
+----- Mission Status -----
+Distance: 1/10 miles
+Train Cars: 3
+Defense Cars: 0
+
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Black Diamond (Fuel) - Health: 65, Fuel: 40
+3. Fuel Tanker (Fuel) - Health: 39, Fuel: 17
+
+Distance: 1/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+BANDIT ATTACK!
+Bandits attack Fuel Tanker for 20 base damage.
+Fuel Tanker now has 19 health.
+
+Distance: 2/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+BANDIT ATTACK!
+Bandits attack Black Diamond for 28 base damage.
+Black Diamond now has 37 health.
+
+Distance: 3/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+The journey is quiet. No problems this mile.
+
+Distance: 4/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Black Diamond (Fuel) - Health: 37, Fuel: 31
+3. Fuel Tanker (Fuel) - Health: 19, Fuel: 17
+
+Distance: 4/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+MECHANICAL FAILURE!
+Fuel Tanker suffers a mechanical failure.
+Fuel Tanker now has 6 health.
+
+Distance: 5/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Black Diamond (Fuel) - Health: 37, Fuel: 28
+3. Fuel Tanker (Fuel) - Health: 6, Fuel: 17
+
+Distance: 5/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+ROCKSLIDE!
+Black Diamond is struck by falling rocks.
+Black Diamond now has 19 health.
+
+Distance: 6/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+The journey is quiet. No problems this mile.
+
+Distance: 7/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Black Diamond (Fuel) - Health: 19, Fuel: 22
+3. Fuel Tanker (Fuel) - Health: 6, Fuel: 17
+
+Distance: 7/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 3 fuel to move.
+BANDIT ATTACK!
+Bandits attack Fuel Tanker for 6 base damage.
+Fuel Tanker now has 0 health.
+Fuel Tanker has been destroyed!
+
+Distance: 8/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 1
+1. Iron Horse (Engine) - Health: 100, Fuel: 0
+2. Black Diamond (Fuel) - Health: 19, Fuel: 19
+
+Distance: 8/10 miles
+1. Display Train
+2. Advance Train
+3. Add Train Car
+4. Reorganize Train
+5. Remove Train Car
+6. Display Status
+7. Quit
+Choice: 2
+You advance one mile...
+Your train uses 2 fuel to move.
+BANDIT ATTACK!
+Bandits attack Black Diamond for 19 base damage.
+Black Diamond now has 0 health.
+Black Diamond has been destroyed!
+
+You have run out of fuel. Mission failed.

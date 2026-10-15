@@ -1,0 +1,6 @@
+Steel Wall|Defense|95|0
+Reinforced Alloy|Defense|90|0
+Iron Shield|Defense|85|0
+Long Haul Tanker|Fuel|80|50
+Cargo Queen|Fuel|75|60
+Black Diamond|Fuel|65|40
