@@ -13,3 +13,19 @@
 ***********************************************/
 
 #include "TrainGame.h"
+
+TrainGame::TrainGame()
+{
+    m_distance = STARTING_DISTANCE;
+    m_goalDistance = GOAL_DISTANCE;
+}
+
+bool TrainGame::LoadCars(string filename)
+{
+
+}
+
+void TrainGame::StartGame()
+{
+
+}
