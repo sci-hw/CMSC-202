@@ -37,15 +37,27 @@ Train::~Train()
     m_head = nullptr;
 }
 
+// AddCar
+// Adds a train car at the end of a the linked list
 void Train::AddCar(const TrainCar& car)
 {
-    Node *tcar = new Node(car);
+    // The new train car
+    Node *newCar = new Node(car);
 
+    // Checks if list is empty
     if (m_head == nullptr)
     {
-        m_head = tcar;
+        m_head = newCar;
         return;
     }
+
+    // Traverses linked list till the end
+    Node *curr = m_head;
+    while (curr->m_next != nullptr)
+    {
+        curr = curr->m_next;
+    }
+    curr->m_next = newCar;
 }
 
 bool Train::InsertCar(const TrainCar& car, int position)
@@ -85,7 +97,7 @@ int Train::CountType(string type) const
 
 int Train::RemoveDestroyedCars()
 {
-    
+
 }
 
 void Train::Clear()
