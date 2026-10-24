@@ -22,7 +22,27 @@ TrainGame::TrainGame()
 
 bool TrainGame::LoadCars(string filename)
 {
+    ifstream file;
+    file.open(filename);
 
+    if (!file.is_open())
+        return false;
+
+    string name = "";
+    string type = "";
+    string health = "";
+    string fuel = "";
+
+    while (getline(file, name, '|'))
+    {
+        getline(file, type, '|');
+        getline(file, health, '|');
+        getline(file, fuel); // Since it's last, doesn't read up to delimeter
+
+        m_availableCars.push_back(TrainCar(name, type, stoi(health), stoi(fuel)));
+    }
+    file.close();
+    return true;
 }
 
 void TrainGame::StartGame()
