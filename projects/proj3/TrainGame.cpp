@@ -29,3 +29,78 @@ void TrainGame::StartGame()
 {
 
 }
+
+void TrainGame::BuildStartingTrain()
+{
+
+}
+
+int TrainGame::MainMenu()
+{
+
+}
+
+void TrainGame::AdvanceTrain()
+{
+
+}
+
+void TrainGame::ManageFuel()
+{
+
+}
+  
+void TrainGame::GenerateEvent()
+{
+
+}
+
+void TrainGame::BanditAttack()
+{
+
+}
+
+void TrainGame::Rockslide()
+{
+
+}
+
+void TrainGame::MechanicalFailure()
+{
+
+}
+
+void TrainGame::FindAbandonedCar()
+{
+
+}
+
+void TrainGame::AddCarMenu()
+{
+
+}
+
+void TrainGame::ReorganizeTrain()
+{
+
+}
+
+void TrainGame::RemoveCarMenu()
+{
+
+}
+
+void TrainGame::DisplayStatus()
+{
+
+}
+
+bool TrainGame::CheckGameOver()
+{
+
+}
+
+int TrainGame::GetIntInRange(int minimum, int maximum)
+{
+
+}

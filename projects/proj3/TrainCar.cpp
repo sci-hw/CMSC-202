@@ -66,7 +66,7 @@ int TrainCar::GetFuel() const
 // Given a fuel amount, sets the train car's fuel
 void TrainCar::SetFuel(int fuel)
 {
-    // prevents health from dropping below 0
+    // prevents fuel from dropping below 0
     if (m_fuel < 0)
     {
         m_fuel = 0;
