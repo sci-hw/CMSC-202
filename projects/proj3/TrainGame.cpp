@@ -54,7 +54,7 @@ bool TrainGame::LoadCars(string filename)
 }
 
 // Start Game
-// 
+// Creates the initial train car and runs the main game loop
 void TrainGame::StartGame()
 {
     // opening message
@@ -64,9 +64,10 @@ void TrainGame::StartGame()
     BuildStartingTrain(); // Makes the starting train for the user
     int menuChoice = 0;
 
+    // Loops a switch-case for the menu choices
     while (!CheckGameOver())
     {
-        menuChoice = MainMenu();
+        menuChoice = MainMenu(); // Displays and gets the user's choice
 
         switch (menuChoice)
         {
@@ -101,22 +102,28 @@ void TrainGame::StartGame()
     }
 }
 
-
+// BuildStartingTrain
+// Creates the player's starting train
 void TrainGame::BuildStartingTrain()
 {
+    // Makes train car objects using provided constants
     TrainCar startingEngine(ENGINE_NAME, ENGINE_TYPE, ENGINE_HEALTH, ENGINE_FUEL);
     TrainCar startingFuel(FUEL_NAME, FUEL_TYPE, FUEL_HEALTH, FUEL_FUEL);
     TrainCar startingDefense(DEFENSE_NAME, DEFENSE_TYPE, DEFENSE_HEALTH, DEFENSE_FUEL);
     
+    // Adds train cars to main train
     m_train.AddCar(startingEngine);
     m_train.AddCar(startingFuel);
     m_train.AddCar(startingDefense);
 }
 
+// MainMenu
+// Displays the main menu for the game and returns the user's menu choice
 int TrainGame::MainMenu()
 {
     int menuChoice = 0;
 
+    // Menu
     cout << "\nDistance: " << m_distance << '/' << m_goalDistance << " miles" << endl
         << "1. Display Train" << endl
         << "2. Advance Train" << endl
@@ -127,30 +134,40 @@ int TrainGame::MainMenu()
         << "7. Quit" << endl
         << "Choice: ";
 
-    menuChoice = GetIntInRange(DISPLAY_TRAIN, QUIT);
+    menuChoice = GetIntInRange(DISPLAY_TRAIN, QUIT); // Validates user choice
     return menuChoice;
 }
 
+// AdvanceTrain
+// Moves the train one mile and manages fuel with a chance of a random even also happening
 void TrainGame::AdvanceTrain()
 {
     cout << "You advance one mile..." << endl;
+    // Fuel managed first before any events
     ManageFuel();
     GenerateEvent();
     m_distance += 1;
 }
 
+// ManageFuel
+// Removes fuel from the car when needed and handles cars with no fuel
 void TrainGame::ManageFuel()
 {
-    int fuelNeeded = m_train.GetSize();
-    int useFuelpos = m_train.FindFirstType(FUEL_TYPE);
-    TrainCar *useFuel = m_train.GetCar(useFuelpos);
+    int fuelNeeded = m_train.GetSize(); // Train car size correlates to amount of fuel needed
+    int useFuelpos = m_train.FindFirstType(FUEL_TYPE); // First position of fuel car in train
+    TrainCar *useFuel = m_train.GetCar(useFuelpos);    // First fuel car in train. Uses found position
     int carFuel = 0;
     
     cout << "Your train uses " << fuelNeeded << " fuel to move." << endl;
 
+    // Loops while there is fuel still needed to be used and there is a fuel car in the train
     while (useFuel != nullptr && fuelNeeded > 0)
     {
-        carFuel = useFuel->GetFuel();
+        carFuel = useFuel->GetFuel(); // Obtains car fuel from train car
+
+        // Checks if initial train car has enough fuel
+        // If it does, fuel is subtracted from train car fuelNeeded is set to 0, breaking the loop
+        // If it doesn't, fuel needed is subtracted and saved, empty train car is removed, and it looks for a new fuel type train car
         if (carFuel > fuelNeeded)
         {
             useFuel->SetFuel(carFuel - fuelNeeded);
@@ -168,7 +185,9 @@ void TrainGame::ManageFuel()
         }
     }
 }
-  
+
+// GenerateEvent
+// Generates a random event for when we advance thhe train car
 void TrainGame::GenerateEvent()
 {
     int eventChoice = rand() % 5; // Picks a number from 0-4
