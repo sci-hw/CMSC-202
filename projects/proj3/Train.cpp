@@ -292,6 +292,7 @@ int Train::RemoveDestroyedCars()
         // Checks if car has no health and that it's not an engine
         if (curr->m_car.GetHealth() == 0 && curr->m_car.GetType() != "Engine")
         {
+            cout << curr->m_car.GetName() << " has been destroyed!" << endl;
             RemoveCar(position); // Removes car at the position
             destroyed += 1; // Increments amount oof destroyed cars
             position -= 1; // Decrements position to balance out
@@ -299,6 +300,7 @@ int Train::RemoveDestroyedCars()
         curr = anchor; // Curr updates to where anchor is
     }
     return destroyed;
+
 }
 
 // Clear

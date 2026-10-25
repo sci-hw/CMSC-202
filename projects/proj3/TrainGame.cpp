@@ -14,113 +14,421 @@
 
 #include "TrainGame.h"
 
+// TrainGame
+// Initializes member variables
 TrainGame::TrainGame()
 {
     m_distance = STARTING_DISTANCE;
     m_goalDistance = GOAL_DISTANCE;
+    m_quit = false;
 }
 
+// LoadCars
+// Loads train cars into a vector from a .txt file
 bool TrainGame::LoadCars(string filename)
 {
     ifstream file;
     file.open(filename);
 
+    // Checks if the file is valid
     if (!file.is_open())
         return false;
 
     string name = "";
     string type = "";
-    string health = "";
-    string fuel = "";
+    string health = ""; // Needs to be a string to use getline
+    string fuel = ""; // Needs to be a striing to use getline
 
-    while (getline(file, name, '|'))
+    // Loops through the .txt file and stores the values
+    while (getline(file, name, FILE_DELIMITER))
     {
-        getline(file, type, '|');
-        getline(file, health, '|');
-        getline(file, fuel); // Since it's last, doesn't read up to delimeter
+        getline(file, type, FILE_DELIMITER);
+        getline(file, health, FILE_DELIMITER);
+        getline(file, fuel); // since it's last, doesn't read up to delimeter
 
+        // health and fuel are converted to integers using stoi()
         m_availableCars.push_back(TrainCar(name, type, stoi(health), stoi(fuel)));
     }
     file.close();
     return true;
 }
 
+// Start Game
+// 
 void TrainGame::StartGame()
 {
+    // opening message
+    cout << "Welcome to TRAIN DEFENSE!" << endl
+         << "Train must travel successfully 10 miles through hostile territory." << endl;
 
+    BuildStartingTrain(); // Makes the starting train for the user
+    int menuChoice = 0;
+
+    while (!CheckGameOver())
+    {
+        menuChoice = MainMenu();
+
+        switch (menuChoice)
+        {
+            case DISPLAY_TRAIN:
+                m_train.DisplayTrain();
+                break;
+            
+            case ADVANCE_TRAIN:
+                AdvanceTrain();
+                break;
+
+            case ADD_CAR:
+                AddCarMenu();
+                break;
+
+            case REORGANIZE_TRAIN:
+                ReorganizeTrain();
+                break;
+
+            case REMOVE_CAR:
+                RemoveCarMenu();
+                break;
+
+            case DISPLAY_STATUS:
+                DisplayStatus();
+                break;
+
+            case QUIT:
+                m_quit = true;
+                break;
+        }
+    }
 }
+
 
 void TrainGame::BuildStartingTrain()
 {
-
+    TrainCar startingEngine(ENGINE_NAME, ENGINE_TYPE, ENGINE_HEALTH, ENGINE_FUEL);
+    TrainCar startingFuel(FUEL_NAME, FUEL_TYPE, FUEL_HEALTH, FUEL_FUEL);
+    TrainCar startingDefense(DEFENSE_NAME, DEFENSE_TYPE, DEFENSE_HEALTH, DEFENSE_FUEL);
+    
+    m_train.AddCar(startingEngine);
+    m_train.AddCar(startingFuel);
+    m_train.AddCar(startingDefense);
 }
 
 int TrainGame::MainMenu()
 {
+    int menuChoice = 0;
 
+    cout << "\nDistance: " << m_distance << '/' << m_goalDistance << " miles" << endl
+        << "1. Display Train" << endl
+        << "2. Advance Train" << endl
+        << "3. Add Train Car" << endl
+        << "4. Reorganize Train" << endl
+        << "5. Remove Train Car" << endl
+        << "6. Display Status" << endl
+        << "7. Quit" << endl
+        << "Choice: ";
+
+    menuChoice = GetIntInRange(DISPLAY_TRAIN, QUIT);
+    return menuChoice;
 }
 
 void TrainGame::AdvanceTrain()
 {
-
+    cout << "You advance one mile..." << endl;
+    ManageFuel();
+    GenerateEvent();
+    m_distance += 1;
 }
 
 void TrainGame::ManageFuel()
 {
+    int fuelNeeded = m_train.GetSize();
+    int useFuelpos = m_train.FindFirstType(FUEL_TYPE);
+    TrainCar *useFuel = m_train.GetCar(useFuelpos);
+    int carFuel = 0;
+    
+    cout << "Your train uses " << fuelNeeded << " fuel to move." << endl;
 
+    while (useFuel != nullptr && fuelNeeded > 0)
+    {
+        carFuel = useFuel->GetFuel();
+        if (carFuel > fuelNeeded)
+        {
+            useFuel->SetFuel(carFuel - fuelNeeded);
+            fuelNeeded = 0;
+        }
+        else if (carFuel <= fuelNeeded)
+        {
+            fuelNeeded -= carFuel;
+
+            cout << useFuel->GetName() << " has ran out of fuel and ben abandoned" << endl;
+
+            m_train.RemoveCar(useFuelpos);
+            useFuelpos = m_train.FindFirstType(FUEL_TYPE);
+            useFuel = m_train.GetCar(useFuelpos);
+        }
+    }
 }
   
 void TrainGame::GenerateEvent()
 {
+    int eventChoice = rand() % 5; // Picks a number from 0-4
 
+    // Selects a random event to play based of random number given
+    switch (eventChoice)
+    {
+        case 0:
+            BanditAttack();
+            break;
+
+        case 1:
+            Rockslide();
+            break;
+
+        case 2:
+            MechanicalFailure();
+            break;
+
+        case 3:
+            FindAbandonedCar();
+            break;
+
+        // Journey quiet event, nothing happens
+        case 4:
+            cout << "The journey is quiet. No problems this mile." << endl;
+            break;
+    }
 }
 
 void TrainGame::BanditAttack()
 {
+    int trainSize = m_train.GetSize();
+    int chosenCarPos = rand() % (trainSize - 1) + 2; // Need to evaluate from the 2nd car to the end of the train to avoid the engine
+                                                     // trainSize + 1 - 2(min) = trainSize - 1
+    TrainCar *targettedCar = m_train.GetCar(chosenCarPos);
+    int banditDamage = rand() % BANDIT_RANDOM + BANDIT_ADD;
+    int carHealth = targettedCar->GetHealth();
+    int damageDone;
+    
+    if (carHealth <= banditDamage)
+    {
+        damageDone = carHealth;
+        targettedCar->SetHealth(carHealth - damageDone);
+    }
+    else
+    {
+        damageDone = banditDamage;
+        targettedCar->SetHealth(carHealth - damageDone);
+    }
 
+    cout << "BANDIT ATTACK!" << endl
+         << "Bandits attack " << targettedCar->GetName() << " for " << damageDone << " base damage." << endl
+         << targettedCar->GetName() << " now has " << targettedCar->GetHealth() << " health." << endl;
+    m_train.RemoveDestroyedCars();
 }
 
 void TrainGame::Rockslide()
 {
+    int trainSize = m_train.GetSize();
+    int chosenCarPos = rand() % trainSize + 1;
+    TrainCar *targettedCar = m_train.GetCar(chosenCarPos);
+    int rockDamage = rand() % ROCK_RANDOM + ROCK_ADD;
+    int carHealth = targettedCar->GetHealth();
+    int damageDone;
+    
+    if (carHealth <= rockDamage)
+    {
+        damageDone = carHealth;
+        targettedCar->SetHealth(carHealth - damageDone);
+    }
+    else
+    {
+        damageDone = rockDamage;
+        targettedCar->SetHealth(carHealth - damageDone);
+    }
 
+    cout << "ROCKSLIDE!" << endl
+         << targettedCar->GetName() << " is struck by falling rocks." << endl
+         << targettedCar->GetName() << " now has " << targettedCar->GetHealth() << " health." << endl;
+    m_train.RemoveDestroyedCars();
 }
 
 void TrainGame::MechanicalFailure()
 {
+    int trainSize = m_train.GetSize();
+    int chosenCarPos = rand() % trainSize + 1;
+    TrainCar *targettedCar = m_train.GetCar(chosenCarPos);
+    int mechDamage = rand() % MECH_RANDOM + MECH_ADD;
+    int carHealth = targettedCar->GetHealth();
+    int damageDone;
+    
+    if (carHealth <= mechDamage)
+    {
+        damageDone = carHealth;
+        targettedCar->SetHealth(carHealth - damageDone);
+    }
+    else
+    {
+        damageDone = mechDamage;
+        targettedCar->SetHealth(carHealth - damageDone);
+    }
 
+    cout << "MECHANICAL FAILURE!" << endl
+         << targettedCar->GetName() << " suffers a mechanical failure." << endl
+         << targettedCar->GetName() << " now has " << targettedCar->GetHealth() << " health." << endl;
+    m_train.RemoveDestroyedCars();
 }
 
 void TrainGame::FindAbandonedCar()
 {
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
+    int trainSize = m_train.GetSize();
+    int availableCarsSize = int(m_availableCars.size());
+    int randCarChoice = rand() % availableCarsSize;
+    TrainCar randCar = m_availableCars.at(randCarChoice);
+    int attach = 0;
+    int insertPos = 0;
 
+    cout << "You discover an abandoned train car:" << endl;
+    randCar.Display();
+
+    cout << "Attach it to your train? (1 = yes, 2 = no): ";
+    attach = GetIntInRange(1, 2);
+    if (attach == 2)
+    {
+        return;
+    }
+
+    cout << "Insert at which position? " << enginePos+1 << '-' << trainSize+1 << ": ";
+    insertPos = GetIntInRange(enginePos+1, trainSize+1);
+    m_train.InsertCar(randCar, insertPos);
+    cout << randCar.GetName() << " was added to the train." << endl;
 }
 
 void TrainGame::AddCarMenu()
 {
+    int insertPos = 0;
+    int carChoice = 0;
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
+    int trainSize = m_train.GetSize();
+    cout << "Available Train Cars:" << endl;
 
+    for (unsigned int i = 0; i < m_availableCars.size(); i++)
+    {
+        cout << i+1 << ". ";
+        m_availableCars.at(i).Display();
+    }
+
+    cout << "Choose a train car: ";
+    carChoice = GetIntInRange(1, int(m_availableCars.size()));
+
+    cout << "Insert at which position? " << enginePos+1 << '-' << trainSize+1 << ": ";
+    
+    insertPos = GetIntInRange(enginePos+1, trainSize+1);
+    m_train.InsertCar(m_availableCars.at(carChoice-1), insertPos);
+
+    cout << m_availableCars.at(carChoice-1).GetName() << " was added." << endl;
 }
 
 void TrainGame::ReorganizeTrain()
 {
+    m_train.DisplayTrain();
+    
+    int trainSize = m_train.GetSize();
+    if (trainSize < 3)
+    {
+        cout << "Not enough trains available." << endl;
+        return;
+    }
 
+    int carToMove = 0;
+    int newPos = 0;
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
+
+    cout << "Which non-engine car would you like to move? ";
+    carToMove = GetIntInRange(enginePos+1, trainSize);
+
+    cout << "Move it to which position? ";
+    newPos = GetIntInRange(enginePos+1, trainSize);
+
+    m_train.MoveCar(carToMove, newPos);
+    cout << "Train reorganized successfully." << endl;
 }
 
 void TrainGame::RemoveCarMenu()
 {
+    m_train.DisplayTrain();
 
+    int trainSize = m_train.GetSize();
+    if (trainSize <= 1 )
+    {
+        cout << "Not enough trains available." << endl;
+        return;
+    }
+
+    int carToDelete = 0;
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
+
+    cout << "Which non-engine car would you like to remove? ";
+    carToDelete = GetIntInRange(enginePos+1, trainSize);
+    cout << m_train.GetCar(carToDelete)->GetName() << " was removed from the train." << endl;
+    m_train.RemoveCar(carToDelete);
 }
 
 void TrainGame::DisplayStatus()
 {
-
+    cout << "----- Mission Status -----" << endl
+         << "Distance: " << m_distance << '/' << m_goalDistance << " miles" << endl
+         << "Train Cars: " << m_train.GetSize() <<  endl
+         << "Defense Cars: " << m_train.CountType(DEFENSE_TYPE) << endl;
 }
 
 bool TrainGame::CheckGameOver()
 {
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
 
+    if (m_quit)
+    {
+        cout << "You have ended the mission" << endl;
+        return true;
+    }
+    else if (m_train.CountType(FUEL_TYPE) == 0)
+    {
+        cout << "\nYou have run out of fuel. Mission failed." << endl;
+        return true;
+    }
+    else if (m_train.GetCar(enginePos)->GetHealth() == 0)
+    {
+        cout << "\nThe engine has been destroyed. Mission failed." << endl;
+        return true;
+    }
+    else if (m_distance >= m_goalDistance)
+    {
+        cout << "\nYou reached the safe zone with your train intact!" << endl
+             << "Mission accomplished." << endl;
+        return true;
+    }
+    return false;
 }
 
 int TrainGame::GetIntInRange(int minimum, int maximum)
 {
-
+    int userInt = 0;
+    bool validChoice = false;
+    cin >> userInt;
+    
+    while (!validChoice)
+    {
+        if (userInt < minimum || userInt > maximum)
+        {
+            cout << "Please enter a value from " << minimum << " to " << maximum << ": ";
+            cin.clear();
+            cin.ignore(100, '\n');
+            cin >> userInt;
+        }
+        else
+        {
+            validChoice = true;
+        }
+    }
+    return userInt;
 }
