@@ -227,7 +227,7 @@ void TrainGame::BanditAttack()
                                                      // trainSize + 1 - 2(min) = trainSize - 1
     TrainCar *targettedCar = m_train.GetCar(chosenCarPos); // Uses random number to select random train car from train
     int banditDamage = rand() % BANDIT_RANDOM + BANDIT_ADD; //  Uses constants to obtain a random amount of damage to do to the train car
-    int carHealth = targettedCar->GetHealth(); // Store selected trainn car's health
+    int carHealth = targettedCar->GetHealth(); // Gets selected trainn car's health
     int damageDone;
     
     // Compares car's health to the damage done by the bandit
@@ -257,7 +257,7 @@ void TrainGame::Rockslide()
 {
     int trainSize = m_train.GetSize();
     int chosenCarPos = rand() % trainSize + 1; // Ones-based indexing for selecting a car
-    TrainCar *targettedCar = m_train.GetCar(chosenCarPos); // Obtains car from random position
+    TrainCar *targettedCar = m_train.GetCar(chosenCarPos); // Gets car from random position
     int rockDamage = rand() % ROCK_RANDOM + ROCK_ADD; // Uses constants to get what damage the event would do
     int carHealth = targettedCar->GetHealth(); // Stores selected car's health
     int damageDone;
@@ -289,7 +289,7 @@ void TrainGame::MechanicalFailure()
 {
     int trainSize = m_train.GetSize();
     int chosenCarPos = rand() % trainSize + 1; // Ones-based indexing for selecting a car
-    TrainCar *targettedCar = m_train.GetCar(chosenCarPos); // Obtains car from random position
+    TrainCar *targettedCar = m_train.GetCar(chosenCarPos); // Gets car from random position
     int mechDamage = rand() % MECH_RANDOM + MECH_ADD; // Uses constants to get what damage the event would do
     int carHealth = targettedCar->GetHealth(); // Stores selected car's health
     int damageDone;
@@ -315,61 +315,73 @@ void TrainGame::MechanicalFailure()
     m_train.RemoveDestroyedCars(); // Remmoves any destroyed cars from the train and prints a message if any are destroyed
 }
 
+// FindAbandonedCar
+// Offers a random car from the vector for the user to add 
 void TrainGame::FindAbandonedCar()
-{
-    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
-    int trainSize = m_train.GetSize();
-    int availableCarsSize = int(m_availableCars.size());
+{   
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE); // Saves position of engine
+    int trainSize = m_train.GetSize(); // Saves size of train
+    int availableCarsSize = int(m_availableCars.size()); // Saves size of available cars
+    // Randomly selects a car from the available cars
     int randCarChoice = rand() % availableCarsSize;
-    TrainCar randCar = m_availableCars.at(randCarChoice);
-    int attach = 0;
-    int insertPos = 0;
+    TrainCar randCar = m_availableCars.at(randCarChoice);\
+
+    int attach = 0; // User choses if the want to attach
+    int insertPos = 0; // User chooses where they want to attach
 
     cout << "You discover an abandoned train car:" << endl;
     randCar.Display();
 
     cout << "Attach it to your train? (1 = yes, 2 = no): ";
-    attach = GetIntInRange(1, 2);
+    attach = GetIntInRange(1, 2); // validates range
+    // Exits if the user chooses not to attach
     if (attach == 2)
     {
         return;
     }
 
     cout << "Insert at which position? " << enginePos+1 << '-' << trainSize+1 << ": ";
-    insertPos = GetIntInRange(enginePos+1, trainSize+1);
-    m_train.InsertCar(randCar, insertPos);
+    insertPos = GetIntInRange(enginePos+1, trainSize+1); // Validates range
+    m_train.InsertCar(randCar, insertPos); // Inserts new train car
     cout << randCar.GetName() << " was added to the train." << endl;
 }
 
+// AddCarMenu
+// Shows menu where users can add a car to the train
 void TrainGame::AddCarMenu()
 {
     int insertPos = 0;
     int carChoice = 0;
-    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
-    int trainSize = m_train.GetSize();
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE); // Gets engine position
+    int trainSize = m_train.GetSize(); // Gets size of train
     cout << "Available Train Cars:" << endl;
 
+    // Loops through available cars that are able to be added
     for (unsigned int i = 0; i < m_availableCars.size(); i++)
     {
         cout << i+1 << ". ";
         m_availableCars.at(i).Display();
     }
 
+    // Gets user's choice
     cout << "Choose a train car: ";
-    carChoice = GetIntInRange(1, int(m_availableCars.size()));
+    carChoice = GetIntInRange(1, int(m_availableCars.size())); // Validates range
 
     cout << "Insert at which position? " << enginePos+1 << '-' << trainSize+1 << ": ";
-    
-    insertPos = GetIntInRange(enginePos+1, trainSize+1);
-    m_train.InsertCar(m_availableCars.at(carChoice-1), insertPos);
+
+    insertPos = GetIntInRange(enginePos+1, trainSize+1); // Validates range
+    m_train.InsertCar(m_availableCars.at(carChoice-1), insertPos); // Uses carChoice-1 because .at() is 0-based indexed.
 
     cout << m_availableCars.at(carChoice-1).GetName() << " was added." << endl;
 }
 
+// ReorganizeTrain
+// Shows menu to let the user move a train car to a new position
 void TrainGame::ReorganizeTrain()
 {
-    m_train.DisplayTrain();
+    m_train.DisplayTrain(); 
     
+    // Handles precodition, requiring atleast three cars to be in the train
     int trainSize = m_train.GetSize();
     if (trainSize < 3)
     {
@@ -379,85 +391,102 @@ void TrainGame::ReorganizeTrain()
 
     int carToMove = 0;
     int newPos = 0;
-    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE); // Gets engine position
 
     cout << "Which non-engine car would you like to move? ";
-    carToMove = GetIntInRange(enginePos+1, trainSize);
+    carToMove = GetIntInRange(enginePos+1, trainSize); // Validates range
 
     cout << "Move it to which position? ";
-    newPos = GetIntInRange(enginePos+1, trainSize);
+    newPos = GetIntInRange(enginePos+1, trainSize); // Validates range
 
-    m_train.MoveCar(carToMove, newPos);
+    m_train.MoveCar(carToMove, newPos); // Reorganizes train
     cout << "Train reorganized successfully." << endl;
 }
 
+// RemoveCarMenu
+// Shows menu that allows users to remove a train car from the train
 void TrainGame::RemoveCarMenu()
 {
     m_train.DisplayTrain();
 
-    int trainSize = m_train.GetSize();
+    int trainSize = m_train.GetSize(); // Gets size of train
+    // Handles precondition making use the train has atleast 2 cars
     if (trainSize <= 1 )
     {
         cout << "Not enough trains available." << endl;
         return;
     }
 
-    int carToDelete = 0;
-    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
+    int carToDelete = 0; // Position of the car that will be deleted
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE); //  Gets engine position
 
     cout << "Which non-engine car would you like to remove? ";
-    carToDelete = GetIntInRange(enginePos+1, trainSize);
+    carToDelete = GetIntInRange(enginePos+1, trainSize); // Validates range
     cout << m_train.GetCar(carToDelete)->GetName() << " was removed from the train." << endl;
-    m_train.RemoveCar(carToDelete);
+    m_train.RemoveCar(carToDelete); // Removes car
 }
 
+// DisplayStatus
+// Shows the statistics of the train
 void TrainGame::DisplayStatus()
 {
+    // Formatted output for the train statistics
     cout << "----- Mission Status -----" << endl
          << "Distance: " << m_distance << '/' << m_goalDistance << " miles" << endl
          << "Train Cars: " << m_train.GetSize() <<  endl
          << "Defense Cars: " << m_train.CountType(DEFENSE_TYPE) << endl;
 }
 
+// CheckGameOver
+// Checks if the game ends, returns true when a condition makes it end
 bool TrainGame::CheckGameOver()
 {
-    int enginePos = m_train.FindFirstType(ENGINE_TYPE);
+    int enginePos = m_train.FindFirstType(ENGINE_TYPE); // Gets position of engine
 
-    if (m_quit)
+    // Conditions for the game ending
+    // Different outputs on whether it was a win or a loss
+    if (m_quit) // Checks if the user selected quit in the menu
     {
         cout << "You have ended the mission" << endl;
         return true;
     }
-    else if (m_train.CountType(FUEL_TYPE) == 0)
+    else if (m_train.CountType(FUEL_TYPE) == 0) // Checks if they are any fuel cars in the train
     {
         cout << "\nYou have run out of fuel. Mission failed." << endl;
         return true;
     }
-    else if (m_train.GetCar(enginePos)->GetHealth() == 0)
+    else if (m_train.GetCar(enginePos)->GetHealth() == 0) // Checks if there is still engine health
     {
         cout << "\nThe engine has been destroyed. Mission failed." << endl;
         return true;
     }
-    else if (m_distance >= m_goalDistance)
+    else if (m_distance >= m_goalDistance) // Checks if train reaches the goal distance
     {
         cout << "\nYou reached the safe zone with your train intact!" << endl
              << "Mission accomplished." << endl;
         return true;
     }
-    return false;
+    return false; // Lets the game continue if no conditions were met
 }
 
+// GetIntInRange
+// Given minimum and maxmimum boundaries, validats the range a user's input
 int TrainGame::GetIntInRange(int minimum, int maximum)
 {
     int userInt = 0;
-    bool validChoice = false;
-    cin >> userInt;
+    bool validChoice = false; // Stores validity of user input
+    cin >> userInt; // Catches user input and stores it
     
+    // Loops asking for a valid range based of minimum annd maximum values
     while (!validChoice)
     {
+        // Checks range of user input
+        // If invalid reprompts the user
+        // If valid exits the loop by setting validChoice to true
         if (userInt < minimum || userInt > maximum)
         {
             cout << "Please enter a value from " << minimum << " to " << maximum << ": ";
+            // Clears input buffer
             cin.clear();
             cin.ignore(100, '\n');
             cin >> userInt;
