@@ -218,16 +218,21 @@ void TrainGame::GenerateEvent()
     }
 }
 
+// BanditAttack
+// Selects a random non-engine car to do a random amount of damage too
 void TrainGame::BanditAttack()
 {
     int trainSize = m_train.GetSize();
     int chosenCarPos = rand() % (trainSize - 1) + 2; // Need to evaluate from the 2nd car to the end of the train to avoid the engine
                                                      // trainSize + 1 - 2(min) = trainSize - 1
-    TrainCar *targettedCar = m_train.GetCar(chosenCarPos);
-    int banditDamage = rand() % BANDIT_RANDOM + BANDIT_ADD;
-    int carHealth = targettedCar->GetHealth();
+    TrainCar *targettedCar = m_train.GetCar(chosenCarPos); // Uses random number to select random train car from train
+    int banditDamage = rand() % BANDIT_RANDOM + BANDIT_ADD; //  Uses constants to obtain a random amount of damage to do to the train car
+    int carHealth = targettedCar->GetHealth(); // Store selected trainn car's health
     int damageDone;
     
+    // Compares car's health to the damage done by the bandit
+    // If car's health is less than or equal to the bandits damage, car is completelty destroyed
+    // If car's health is more, car still lives
     if (carHealth <= banditDamage)
     {
         damageDone = carHealth;
@@ -239,21 +244,27 @@ void TrainGame::BanditAttack()
         targettedCar->SetHealth(carHealth - damageDone);
     }
 
+    // Output mmessage for event
     cout << "BANDIT ATTACK!" << endl
          << "Bandits attack " << targettedCar->GetName() << " for " << damageDone << " base damage." << endl
          << targettedCar->GetName() << " now has " << targettedCar->GetHealth() << " health." << endl;
-    m_train.RemoveDestroyedCars();
+    m_train.RemoveDestroyedCars(); // Remmoves any destroyed cars from the train and prints a message if any are destroyed
 }
 
+// Rockslide
+// Selects a random car to do a random amount of damage to
 void TrainGame::Rockslide()
 {
     int trainSize = m_train.GetSize();
-    int chosenCarPos = rand() % trainSize + 1;
-    TrainCar *targettedCar = m_train.GetCar(chosenCarPos);
-    int rockDamage = rand() % ROCK_RANDOM + ROCK_ADD;
-    int carHealth = targettedCar->GetHealth();
+    int chosenCarPos = rand() % trainSize + 1; // Ones-based indexing for selecting a car
+    TrainCar *targettedCar = m_train.GetCar(chosenCarPos); // Obtains car from random position
+    int rockDamage = rand() % ROCK_RANDOM + ROCK_ADD; // Uses constants to get what damage the event would do
+    int carHealth = targettedCar->GetHealth(); // Stores selected car's health
     int damageDone;
     
+    // Compares car's health to the damage done by the rock slide
+    // If car's health is less than or equal to the rock slide's damage, car is completelty destroyed
+    // If car's health is more, car still lives
     if (carHealth <= rockDamage)
     {
         damageDone = carHealth;
@@ -265,21 +276,27 @@ void TrainGame::Rockslide()
         targettedCar->SetHealth(carHealth - damageDone);
     }
 
+    // Output mmessage for event
     cout << "ROCKSLIDE!" << endl
          << targettedCar->GetName() << " is struck by falling rocks." << endl
          << targettedCar->GetName() << " now has " << targettedCar->GetHealth() << " health." << endl;
-    m_train.RemoveDestroyedCars();
+    m_train.RemoveDestroyedCars(); // Remmoves any destroyed cars from the train and prints a message if any are destroyed
 }
 
+// MechanicalFailure
+// Selects a random car to do a random amount of damage to
 void TrainGame::MechanicalFailure()
 {
     int trainSize = m_train.GetSize();
-    int chosenCarPos = rand() % trainSize + 1;
-    TrainCar *targettedCar = m_train.GetCar(chosenCarPos);
-    int mechDamage = rand() % MECH_RANDOM + MECH_ADD;
-    int carHealth = targettedCar->GetHealth();
+    int chosenCarPos = rand() % trainSize + 1; // Ones-based indexing for selecting a car
+    TrainCar *targettedCar = m_train.GetCar(chosenCarPos); // Obtains car from random position
+    int mechDamage = rand() % MECH_RANDOM + MECH_ADD; // Uses constants to get what damage the event would do
+    int carHealth = targettedCar->GetHealth(); // Stores selected car's health
     int damageDone;
     
+    // Compares car's health to the damage done by the mechanical failure
+    // If car's health is less than or equal to the mechanical failure's damage, car is completelty destroyed
+    // If car's health is more, car still lives
     if (carHealth <= mechDamage)
     {
         damageDone = carHealth;
@@ -291,10 +308,11 @@ void TrainGame::MechanicalFailure()
         targettedCar->SetHealth(carHealth - damageDone);
     }
 
+    // Output mmessage for event
     cout << "MECHANICAL FAILURE!" << endl
          << targettedCar->GetName() << " suffers a mechanical failure." << endl
          << targettedCar->GetName() << " now has " << targettedCar->GetHealth() << " health." << endl;
-    m_train.RemoveDestroyedCars();
+    m_train.RemoveDestroyedCars(); // Remmoves any destroyed cars from the train and prints a message if any are destroyed
 }
 
 void TrainGame::FindAbandonedCar()
