@@ -304,7 +304,7 @@ int Train::RemoveDestroyedCars()
 }
 
 // Clear
-// Outputs the linked list
+// Clears the linked list
 void Train::Clear()
 {
     // Track current and previous points in the linked list
