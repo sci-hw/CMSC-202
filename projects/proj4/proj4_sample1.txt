@@ -1,0 +1,359 @@
+Welcome to UMBC Adventure Park!
+Manage rides, operating costs, and park status.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+0
+Please enter a number from 1 to 7.
+8
+Please enter a number from 1 to 7.
+1
+
+** RIDES **
+
+1.
+Name: Iron Dragon
+Type: Roller Coaster
+Minimum Height: 48 inches
+Duration: 3 minutes
+Capacity: 48 riders
+Status: OPEN
+Trains: 2
+Cars Per Train: 6
+Riders Per Car: 4
+Hourly Cost: $45.00
+
+2.
+Name: River Rapids
+Type: Water Ride
+Minimum Height: 42 inches
+Duration: 5 minutes
+Capacity: 60 riders
+Status: OPEN
+Boats: 10
+Riders Per Boat: 6
+Hourly Cost: $47.50
+
+3.
+Name: Sky Spinner
+Type: Flat Ride
+Minimum Height: 36 inches
+Duration: 4 minutes
+Capacity: 24 riders
+Status: OPEN
+Seats: 24
+Cycles Per Hour: 8
+Hourly Cost: $100.00
+
+4.
+Name: Wildcat
+Type: Roller Coaster
+Minimum Height: 54 inches
+Duration: 2 minutes
+Capacity: 60 riders
+Status: MAINTENANCE
+Trains: 3
+Cars Per Train: 5
+Riders Per Car: 4
+Hourly Cost: $90.00
+
+5.
+Name: Log Flume
+Type: Water Ride
+Minimum Height: 40 inches
+Duration: 6 minutes
+Capacity: 48 riders
+Status: CLOSED
+Boats: 12
+Riders Per Boat: 4
+Hourly Cost: $46.00
+
+6.
+Name: Flying Eagles
+Type: Flat Ride
+Minimum Height: 32 inches
+Duration: 3 minutes
+Capacity: 20 riders
+Status: OPEN
+Seats: 20
+Cycles Per Hour: 10
+Hourly Cost: $95.00
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+2
+1. Iron Dragon (OPEN)
+2. River Rapids (OPEN)
+3. Sky Spinner (OPEN)
+4. Wildcat (MAINTENANCE)
+5. Log Flume (CLOSED)
+6. Flying Eagles (OPEN)
+Select a ride: 1
+Iron Dragon dispatches 2 train(s) carrying up to 48 riders.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+2
+1. Iron Dragon (OPEN)
+2. River Rapids (OPEN)
+3. Sky Spinner (OPEN)
+4. Wildcat (MAINTENANCE)
+5. Log Flume (CLOSED)
+6. Flying Eagles (OPEN)
+Select a ride: 4
+Wildcat cannot run because it is MAINTENANCE.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+2
+1. Iron Dragon (OPEN)
+2. River Rapids (OPEN)
+3. Sky Spinner (OPEN)
+4. Wildcat (MAINTENANCE)
+5. Log Flume (CLOSED)
+6. Flying Eagles (OPEN)
+Select a ride: 5
+Log Flume cannot run because it is CLOSED.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+3
+
+** RUNNING OPEN RIDES **
+Iron Dragon dispatches 2 train(s) carrying up to 48 riders.
+River Rapids launches 10 boat(s) carrying up to 60 riders.
+Sky Spinner begins a cycle with up to 24 riders.
+Flying Eagles begins a cycle with up to 20 riders.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+4
+
+** HOURLY OPERATING COSTS **
+Iron Dragon: $45.00
+River Rapids: $47.50
+Sky Spinner: $100.00
+Wildcat: $90.00
+Log Flume: $46.00
+Flying Eagles: $95.00
+Total Hourly Cost: $423.50
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+5
+1. Iron Dragon - OPEN
+2. River Rapids - OPEN
+3. Sky Spinner - OPEN
+4. Wildcat - MAINTENANCE
+5. Log Flume - CLOSED
+6. Flying Eagles - OPEN
+Select a ride: 1
+1. OPEN
+2. CLOSED
+3. MAINTENANCE
+Select new status: 2
+Iron Dragon is now CLOSED.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+5
+1. Iron Dragon - CLOSED
+2. River Rapids - OPEN
+3. Sky Spinner - OPEN
+4. Wildcat - MAINTENANCE
+5. Log Flume - CLOSED
+6. Flying Eagles - OPEN
+Select a ride: 2
+1. OPEN
+2. CLOSED
+3. MAINTENANCE
+Select new status: 2
+River Rapids is now CLOSED.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+5
+1. Iron Dragon - CLOSED
+2. River Rapids - CLOSED
+3. Sky Spinner - OPEN
+4. Wildcat - MAINTENANCE
+5. Log Flume - CLOSED
+6. Flying Eagles - OPEN
+Select a ride: 3
+1. OPEN
+2. CLOSED
+3. MAINTENANCE
+Select new status: 3
+Sky Spinner is now MAINTENANCE.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+3
+
+** RUNNING OPEN RIDES **
+Flying Eagles begins a cycle with up to 20 riders.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+5
+1. Iron Dragon - CLOSED
+2. River Rapids - CLOSED
+3. Sky Spinner - MAINTENANCE
+4. Wildcat - MAINTENANCE
+5. Log Flume - CLOSED
+6. Flying Eagles - OPEN
+Select a ride: 6
+1. OPEN
+2. CLOSED
+3. MAINTENANCE
+Select new status: 2
+Flying Eagles is now CLOSED.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+4
+
+** HOURLY OPERATING COSTS **
+Iron Dragon: $45.00
+River Rapids: $47.50
+Sky Spinner: $100.00
+Wildcat: $90.00
+Log Flume: $46.00
+Flying Eagles: $95.00
+Total Hourly Cost: $423.50
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+3
+
+** RUNNING OPEN RIDES **
+There are no open rides.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+5
+1. Iron Dragon - CLOSED
+2. River Rapids - CLOSED
+3. Sky Spinner - MAINTENANCE
+4. Wildcat - MAINTENANCE
+5. Log Flume - CLOSED
+6. Flying Eagles - CLOSED
+Select a ride: 1
+1. OPEN
+2. CLOSED
+3. MAINTENANCE
+Select new status: 1
+Iron Dragon is now OPEN.
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+6
+
+** UMBC Adventure Park STATISTICS **
+Total Rides: 6
+Open Rides: 1
+Closed Rides: 3
+Maintenance: 2
+Total Ride Capacity: 260 riders
+Total Hourly Operating Cost: $423.50
+
+What would you like to do?
+1. Display All Rides
+2. Run a Ride
+3. Run All Open Rides
+4. View Operating Costs
+5. Change Ride Status
+6. View Park Statistics
+7. Exit
+7
+Thanks for managing UMBC Adventure Park!

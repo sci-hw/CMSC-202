@@ -1,0 +1,6 @@
+ROLLER|Iron Dragon|48|3|0|2|6|4|22.50
+WATER|River Rapids|42|5|0|10|6|35.00|1.25
+FLAT|Sky Spinner|36|4|0|24|8|12.50
+ROLLER|Wildcat|54|2|2|3|5|4|30.00
+WATER|Log Flume|40|6|1|12|4|28.00|1.50
+FLAT|Flying Eagles|32|3|0|20|10|9.50
