@@ -6,6 +6,7 @@
 #include "Triathlon.h"
 #include "Swimming.h"
 #include "Biking.h"
+#include "Running.h"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -19,6 +20,7 @@ int main() {
   // Populating vector with Sports
   myTriathlon.push_back(new Swimming("Swimming", "Caps", "Goggles"));
   myTriathlon.push_back(new Biking("Biking", "Bikes", "Helmets"));
+  myTriathlon.push_back(new Running("Running", "Shoes", "Glasses"));
   
   // Iterate through vector to call functions
   for(unsigned int i = 0; i < myTriathlon.size(); i++){
