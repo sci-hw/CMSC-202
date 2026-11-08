@@ -110,7 +110,7 @@ void Ride::Display() const
 // Converts an enum's name to a string
 string Ride::StatusToString() const
 {
-    RideStatus statusToString  = GetStatus();
+    RideStatus statusToString = GetStatus();
 
     switch (statusToString)
     {
