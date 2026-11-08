@@ -112,7 +112,7 @@ double RollerCoaster::CalculateHourlyCost() const
 // Displays information about one roller coaster cycle
 void RollerCoaster::RideCycle() const
 {
-    cout << GetName() << " dispatches " << GetCarsPerTrain() << " carrying up to " << GetRidersPerCar() << " riders." << endl;
+    cout << GetName() << " dispatches " << GetCarsPerTrain() << " train(s) carrying up to " << GetRidersPerCar() << " riders." << endl;
 }
 
 // GetType
@@ -128,7 +128,7 @@ void RollerCoaster::Display() const
 {
     Display(); // Base class display portion
     cout << "Trains: " << GetNumTrains() << endl
-         << "Cars Per Train: " << GetType() << endl
-         << "Riders Per Car: " << GetMinHeight() << endl
+         << "Cars Per Train: " << GetCarsPerTrain() << endl
+         << "Riders Per Car: " << GetRidersPerCar() << endl
          << "Hourly Cost: $" << CalculateHourlyCost() << endl;
 }

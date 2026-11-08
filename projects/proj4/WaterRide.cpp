@@ -44,76 +44,92 @@ WaterRide::~WaterRide() {}
 // Desc - Returns the number of boats
 int WaterRide::GetNumBoats() const
 {
+    return m_numBoats;
 }
 
 // Name - GetRidersPerBoat
 // Desc - Returns the number of riders per boat
 int WaterRide::GetRidersPerBoat() const
 {
+    return m_ridersPerBoat;
 }
 
 // Name - GetWaterCost
 // Desc - Returns the hourly water cost
 double WaterRide::GetWaterCost() const
 {
+    return m_waterCost;
 }
 
 // Name - GetBoatCostPerHour
 // Desc - Returns the hourly cost per boat
 double WaterRide::GetBoatCostPerHour() const
 {
+    return m_boatCostPerHour;
 }
 
 // Name - SetNumBoats
 // Desc - Updates the number of boats
 void WaterRide::SetNumBoats(int numBoats)
 {
+    m_numBoats = numBoats;
 }
 
 // Name - SetRidersPerBoat
 // Desc - Updates the number of riders per boat
 void WaterRide::SetRidersPerBoat(int ridersPerBoat)
 {
+    m_ridersPerBoat = ridersPerBoat;
 }
 
 // Name - SetWaterCost
 // Desc - Updates the hourly water cost
 void WaterRide::SetWaterCost(double waterCost)
 {
+    m_waterCost = waterCost;
 }
 
 // Name - SetBoatCostPerHour
 // Desc - Updates the hourly cost per boat
 void WaterRide::SetBoatCostPerHour(double cost)
 {
+    m_boatCostPerHour = cost;
 }
 
 // Name - GetCapacity
 // Desc - Calculates the maximum riders for one cycle
 int WaterRide::GetCapacity() const
 {
+    return m_numBoats * m_ridersPerBoat;
 }
 
 // Name - CalculateHourlyCost
 // Desc - Calculates the hourly operating cost
 double WaterRide::CalculateHourlyCost() const
 {
+    return m_waterCost + (m_numBoats * m_boatCostPerHour);
 }
 
 // Name - RideCycle
 // Desc - Displays information about one water ride cycle
 void WaterRide::RideCycle() const
 {
+    cout << GetName() << " launches " << GetNumBoats() << " boat(s) carrying up to " << GetRidersPerBoat() << " riders." << endl;
 }
 
 // Name - GetType
 // Desc - Returns the ride type
 string WaterRide::GetType() const
 {
+    return "WATER";
 }
 
 // Name - Display
 // Desc - Displays water ride information
 void WaterRide::Display() const
 {
+    Display(); // Base class display portion
+    cout << "Boats: " << GetNumBoats() << endl
+         << "Riders Per Boat: " << GetRidersPerBoat() << endl
+         << "Hourly Cost: $" << CalculateHourlyCost() << endl;
 }
