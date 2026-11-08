@@ -114,7 +114,7 @@ double WaterRide::CalculateHourlyCost() const
 // Desc - Displays information about one water ride cycle
 void WaterRide::RideCycle() const
 {
-    cout << GetName() << " launches " << GetNumBoats() << " boat(s) carrying up to " << GetRidersPerBoat() << " riders." << endl;
+    cout << GetName() << " launches " << GetNumBoats() << " boat(s) carrying up to " << GetCapacity() << " riders." << endl;
 }
 
 // Name - GetType
