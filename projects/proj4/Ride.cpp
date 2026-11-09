@@ -100,10 +100,10 @@ void Ride::Display() const
 {
     cout << "Name: " << GetName() << endl
          << "Type: " << GetType() << endl
-         << "Minimum Height: " << GetMinHeight() << endl
-         << "Duration: " << GetDuration() << endl
-         << "Capacity: " << GetCapacity() << endl
-         << "Status: " << GetStatus() << endl;
+         << "Minimum Height: " << GetMinHeight() << " inches" << endl
+         << "Duration: " << GetDuration() << " minutes" <<  endl
+         << "Capacity: " << GetCapacity() << " riders" << endl
+         << "Status: " << StatusToString() << endl;
 }
 
 // StatusToString
