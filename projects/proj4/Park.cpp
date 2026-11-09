@@ -30,14 +30,25 @@ Park::Park(string name)
 
 // Name - ~Park
 // Desc - Destructor for Park
-Park::~Park()
-{
-}
+Park::~Park() {}
 
 // Name - LoadRides
 // Desc - Loads ride information from a data file
 void Park::LoadRides(string filename)
 {
+    ifstream file;
+    file.open(filename);
+    
+    if(!file.is_open())
+    {
+        cout << "Invalid File" << endl;
+        return;
+    }
+
+    string rideType = "";
+    string rideName = "";
+
+    
 }
 
 // Name - Start
@@ -120,6 +131,8 @@ RideStatus Park::IntToStatus(int value) const
 bool Park::ValidRideIndex(int index) const
 {
 
-    if (index > m_rides.size() || index < 1)
+    if (index > int(m_rides.size()) || index < 1)
         return false;
+
+    return true;
 }
