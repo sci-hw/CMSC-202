@@ -18,12 +18,14 @@
 // Desc - Default constructor for Park
 Park::Park()
 {
+    m_name = "";
 }
 
 // Name - Park
 // Desc - Overloaded constructor for Park
 Park::Park(string name)
 {
+    m_name = name;
 }
 
 // Name - ~Park
@@ -98,10 +100,26 @@ void Park::GetStatistics(int &openRides, int &closedRides,
 // Desc - Converts an integer value to a RideStatus
 RideStatus Park::IntToStatus(int value) const
 {
+    // User's input value determines what enum to return
+    if (value == 1)
+    {
+        return OPEN;
+    }
+    else if (value == 2)
+    {
+        return CLOSED;
+    }
+    else if (value == 3)
+    {
+        return MAINTENANCE;
+    }
 }
 
 // Name - ValidRideIndex
 // Desc - Determines whether an index refers to a valid ride
 bool Park::ValidRideIndex(int index) const
 {
+
+    if (index > m_rides.size() || index < 1)
+        return false;
 }
