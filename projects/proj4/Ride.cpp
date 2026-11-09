@@ -112,6 +112,7 @@ string Ride::StatusToString() const
 {
     RideStatus statusToString = GetStatus();
 
+    // Status returns a string based on what enum value is used
     switch (statusToString)
     {
     case OPEN:

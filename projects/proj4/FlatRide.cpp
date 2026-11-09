@@ -1,16 +1,4 @@
-/*****************************************
-** File: FlatRide.cpp
-** Project: CMSC 202 Project 4, Fall 2026
-** Author: Somtochi Izugbara
-** Date: 11/8/26
-** Section: 30/34
-** E-mail: sizugba1@gl.umbc.edu
-**
-** This file contains the driver program for FlatRide.h.
-** This program definies all constructors, destructors, and member functions
-** for FlatRide.h
-**
-***********************************************/
+
 
 #include "FlatRide.h"
 
@@ -111,7 +99,7 @@ string FlatRide::GetType() const
 // Desc - Displays flat ride information
 void FlatRide::Display() const
 {
-    Display();
+    Display(); // Base class display portion
     cout << "Seats: " << GetNumSeats() << endl
          << "Cycles Per Hour: " << GetCyclesPerHour() << endl
          << "Hourly Cost: $" << CalculateHourlyCost() << endl;
