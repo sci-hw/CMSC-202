@@ -120,18 +120,76 @@ void Park::LoadRides(string filename)
 // Desc - Starts the theme park manager
 void Park::Start()
 {
+    cout << "Welcome to " << m_name << "!" << endl
+         << "Manage rides, operating costs, and park status." << endl;
+
+    MainMenu();
 }
 
 // Name - MainMenu
 // Desc - Displays and processes the main menu
 void Park::MainMenu()
 {
+    int menuChoice = 0;
+
+    while(menuChoice != 7)
+    {
+        cout << "\nWhat would you like to do?" << endl
+         << "1. Display All Rides" << endl
+         << "2. Run a Ride" << endl
+         << "3. Run All Open Rides" << endl
+         << "4. View Operating Costs" << endl
+         << "5. Change Ride Status" << endl
+         << "6. View Park Statistics0" << endl
+         << "7. Exit" << endl;
+        cin >> menuChoice;
+
+        while(menuChoice < 1 ||  menuChoice > 7)
+        {
+            cin.clear();
+            cin.ignore(100, '\n');
+            cout << "Please enter a number from 1 to 7." << endl;
+            cin >> menuChoice;
+        }
+
+        switch(menuChoice)
+        {
+            case 1:
+                DisplayRides();
+                break;
+
+            case 2:
+                RunRide();
+                break;
+
+            case 3:
+                RunAllRides();
+                break;
+
+            case 4:
+                DisplayOperatingCosts();
+                break;
+
+            case 5:
+                ChangeRideStatus();
+                break;
+
+            case 6:
+                DisplayStatistics();
+                break;
+
+            case 7:
+                cout << "Thanks for managing UMBC Adventure Park!" << endl;
+                break;
+        }   
+    }
 }
 
 // Name - DisplayRides
 // Desc - Displays information for all rides in the park
 void Park::DisplayRides() const
 {
+    return;
 }
 
 // Name - RunRide
