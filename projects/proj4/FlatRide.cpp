@@ -112,4 +112,7 @@ string FlatRide::GetType() const
 void FlatRide::Display() const
 {
     Display();
+    cout << "Seats: " << GetNumSeats() << endl
+         << "Cycles Per Hour: " << GetCyclesPerHour() << endl
+         << "Hourly Cost: $" << CalculateHourlyCost() << endl;
 }
