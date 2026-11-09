@@ -128,7 +128,7 @@ string WaterRide::GetType() const
 // Desc - Displays water ride information
 void WaterRide::Display() const
 {
-    Display(); // Base class display portion
+    Ride::Display(); // Base class display portion
     cout << "Boats: " << GetNumBoats() << endl
          << "Riders Per Boat: " << GetRidersPerBoat() << endl
          << "Hourly Cost: $" << CalculateHourlyCost() << endl;

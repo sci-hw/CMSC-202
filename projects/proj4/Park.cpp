@@ -189,7 +189,10 @@ void Park::MainMenu()
 // Desc - Displays information for all rides in the park
 void Park::DisplayRides() const
 {
-    return;
+    for (unsigned int i = 0; i < m_rides.size(); i++)
+    {
+        m_rides.at(i)->Display();
+    }
 }
 
 // Name - RunRide

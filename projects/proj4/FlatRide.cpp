@@ -99,7 +99,7 @@ string FlatRide::GetType() const
 // Desc - Displays flat ride information
 void FlatRide::Display() const
 {
-    Display(); // Base class display portion
+    Ride::Display(); // Base class display portion
     cout << "Seats: " << GetNumSeats() << endl
          << "Cycles Per Hour: " << GetCyclesPerHour() << endl
          << "Hourly Cost: $" << CalculateHourlyCost() << endl;

@@ -126,7 +126,7 @@ string RollerCoaster::GetType() const
 // Displays roller coaster information
 void RollerCoaster::Display() const
 {
-    Display(); // Base class display portion
+    Ride::Display(); // Base class display portion
     cout << "Trains: " << GetNumTrains() << endl
          << "Cars Per Train: " << GetCarsPerTrain() << endl
          << "Riders Per Car: " << GetRidersPerCar() << endl
