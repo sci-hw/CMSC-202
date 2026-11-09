@@ -30,7 +30,13 @@ Park::Park(string name)
 
 // Name - ~Park
 // Desc - Destructor for Park
-Park::~Park() {}
+Park::~Park()
+{
+    for (unsigned int i = 0; i < m_rides.size(); i++)
+    {
+        delete m_rides.at(i);
+    }
+}
 
 // Name - LoadRides
 // Desc - Loads ride information from a data file
@@ -45,10 +51,69 @@ void Park::LoadRides(string filename)
         return;
     }
 
-    string rideType = "";
-    string rideName = "";
+    // Objects of each child type
+    RollerCoaster inputCoaster;
+    WaterRide inputWater;
+    FlatRide inputFlat;
 
-    
+    // Shared constructor arguments
+    string rideType, rideName, minHeight, duration, statusStr;
+    RideStatus status;
+
+    // Train specific constructor arguments
+    string numTrains, carsPerTrain, ridersPerCar, energyCostPerTrain;
+
+
+    // Boat specific constructor arguments
+    string numBoats, ridersPerBoat, waterCost, boatCostPerHour;
+
+    // Flat ride specific constructor arguments
+    string numSeats, cyclesPerHour, costPerCycle;
+
+    while (getline(file, rideType, DELIMITER))
+    { 
+        getline(file, rideName, DELIMITER);
+        getline(file, minHeight, DELIMITER);
+        getline(file, duration, DELIMITER);
+        getline(file, statusStr, DELIMITER);
+
+        if (statusStr == "OPEN")
+            status = OPEN;
+        else if (statusStr == "CLOSED")
+            status = CLOSED;
+        else if (statusStr == "MAINTENANCE")
+            status = MAINTENANCE;
+        
+        if (rideType == inputCoaster.GetType()) // Checks if the ride is a rollercoaster
+        {
+            getline(file, numTrains, DELIMITER);
+            getline(file, carsPerTrain, DELIMITER);
+            getline(file, ridersPerCar, DELIMITER);
+            getline(file, energyCostPerTrain);
+            
+            // Loads rollercoaster into vector
+            m_rides.push_back(new RollerCoaster(rideName, stoi(minHeight), stoi(duration), status, stoi(numTrains), stoi(carsPerTrain), stoi(ridersPerCar), stod(energyCostPerTrain)));
+        }
+        else if (rideType == inputWater.GetType()) // Checks if the ride in a water ride
+        {
+            getline(file, numBoats, DELIMITER);
+            getline(file, ridersPerBoat, DELIMITER);
+            getline(file, waterCost, DELIMITER);
+            getline(file, boatCostPerHour);
+
+            // Loads water ride into vector
+            m_rides.push_back(new WaterRide(rideName, stoi(minHeight), stoi(duration), status, stoi(numBoats), stoi(ridersPerBoat), stod(waterCost), stod(boatCostPerHour)));
+        }
+        else if (rideType == inputFlat.GetType()) // Checks if the ride is a flat ride
+        {
+            getline(file, numSeats, DELIMITER);
+            getline(file, cyclesPerHour, DELIMITER);
+            getline(file, costPerCycle, DELIMITER);
+
+            // Loads water ride into vector
+            m_rides.push_back(new FlatRide(rideName, stoi(minHeight), stoi(duration), status, stoi(numSeats), stoi(cyclesPerHour), stod(costPerCycle)));
+        }
+    }
 }
 
 // Name - Start
@@ -113,17 +178,11 @@ RideStatus Park::IntToStatus(int value) const
 {
     // User's input value determines what enum to return
     if (value == 1)
-    {
         return OPEN;
-    }
     else if (value == 2)
-    {
         return CLOSED;
-    }
-    else if (value == 3)
-    {
+    else
         return MAINTENANCE;
-    }
 }
 
 // Name - ValidRideIndex
