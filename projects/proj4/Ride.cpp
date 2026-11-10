@@ -29,7 +29,7 @@ Ride::Ride()
 Ride::Ride(string name, int minHeight, int duration, RideStatus status)
 {
     m_name = name;
-    minHeight = minHeight;
+    m_minHeight = minHeight;
     m_duration = duration;
     m_status = status;
 }

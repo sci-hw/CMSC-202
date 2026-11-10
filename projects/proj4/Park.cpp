@@ -77,12 +77,7 @@ void Park::LoadRides(string filename)
         getline(file, durationInput, DELIMITER);
         getline(file, statusStrInput, DELIMITER);
 
-        if (statusStrInput == "OPEN")
-            statusInput = OPEN;
-        else if (statusStrInput == "CLOSED")
-            statusInput = CLOSED;
-        else
-            statusInput = MAINTENANCE;
+        statusInput = IntToStatus(stoi(statusStrInput)); // Converts string from getline to an int and uses that int to get a Ride Status
         
         if (rideTypeInput == inputCoaster.GetType()) // Checks if the ride is a rollercoaster
         {
@@ -140,7 +135,7 @@ void Park::MainMenu()
          << "3. Run All Open Rides" << endl
          << "4. View Operating Costs" << endl
          << "5. Change Ride Status" << endl
-         << "6. View Park Statistics0" << endl
+         << "6. View Park Statistics" << endl
          << "7. Exit" << endl;
         cin >> menuChoice;
 
@@ -202,6 +197,7 @@ void Park::DisplayRides() const
 // Desc - Allows the user to run one selected ride
 void Park::RunRide() const
 {
+
 }
 
 // Name - RunAllRides
@@ -226,6 +222,24 @@ void Park::ChangeRideStatus()
 // Desc - Displays current park statistics
 void Park::DisplayStatistics() const
 {
+    // Variables used to calculate park statistics with pass by reference
+    int totRides = m_rides.size();
+    int openRides = 0;
+    int closedRides = 0;
+    int maintenanceRides = 0;
+    int totalCapacity = 0;
+    double totalCost = 0;
+
+    GetStatistics(openRides, closedRides, maintenanceRides, totalCapacity, totalCost); // Calculates statistics with pass my reference
+
+    cout.precision(2);
+    cout << "\n** UMBC Adventure Park STATISTICS **" << endl
+         << "Total Rides: " << totRides << endl
+         << "Open Rides: " << openRides << endl
+         << "Closed Rides: " << closedRides << endl
+         << "Maintenance: " << maintenanceRides << endl
+         << "Total Ride Capacity: " << totalCapacity << " riders" << endl
+         << "Total Hourly Operating Cost: $" << fixed << totalCost << endl;
 }
 
 // Name - GetStatistics
@@ -234,6 +248,18 @@ void Park::GetStatistics(int &openRides, int &closedRides,
                          int &maintenanceRides, int &totalCapacity,
                          double &totalCost) const
 {
+    for (unsigned int i = 0; i < m_rides.size(); i++)
+    {
+        if (m_rides.at(i)->GetStatus() == OPEN)
+            openRides++;
+        else if (m_rides.at(i)->GetStatus() == CLOSED)
+            closedRides++;
+        else if (m_rides.at(i)->GetStatus() == MAINTENANCE)
+            maintenanceRides++;
+
+        totalCapacity += m_rides.at(i)->GetCapacity();
+        totalCost += m_rides.at(i)->CalculateHourlyCost();
+    }
 }
 
 // Name - IntToStatus
@@ -241,9 +267,9 @@ void Park::GetStatistics(int &openRides, int &closedRides,
 RideStatus Park::IntToStatus(int value) const
 {
     // User's input value determines what enum to return
-    if (value == 1)
+    if (value == 0)
         return OPEN;
-    else if (value == 2)
+    else if (value == 1)
         return CLOSED;
     else
         return MAINTENANCE;
