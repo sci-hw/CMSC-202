@@ -32,6 +32,7 @@ Park::Park(string name)
 // Desc - Destructor for Park
 Park::~Park()
 {
+    // Loops through and deletes each vector element
     for (unsigned int i = 0; i < m_rides.size(); i++)
     {
         delete m_rides.at(i);
@@ -45,6 +46,7 @@ void Park::LoadRides(string filename)
     ifstream file;
     file.open(filename);
     
+    // Checks if file opens properly
     if(!file.is_open())
     {
         cout << "Invalid File" << endl;
@@ -70,6 +72,8 @@ void Park::LoadRides(string filename)
     // Flat ride specific constructor arguments
     string numSeatsInput, cyclesPerHourInput, costPerCycleInput;
 
+    // Loops through the .txt project file
+    // Assigns portions of the .txt file to appropiate variables, split with DELIMITER
     while (getline(file, rideTypeInput, DELIMITER))
     { 
         getline(file, rideNameInput, DELIMITER);
@@ -118,7 +122,7 @@ void Park::Start()
     cout << "Welcome to " << m_name << "!" << endl
          << "Manage rides, operating costs, and park status." << endl;
 
-    MainMenu();
+    MainMenu(); // Main loop
 }
 
 // Name - MainMenu
@@ -127,6 +131,7 @@ void Park::MainMenu()
 {
     int menuChoice = 0;
 
+    // Runs the main loop for the project
     while(menuChoice != 7)
     {
         cout << "\nWhat would you like to do?" << endl
@@ -139,6 +144,7 @@ void Park::MainMenu()
          << "7. Exit" << endl;
         cin >> menuChoice;
 
+        // Validates menuChoice
         while(menuChoice < 1 ||  menuChoice > 7)
         {
             cin.clear();
@@ -147,6 +153,8 @@ void Park::MainMenu()
             cin >> menuChoice;
         }
 
+        // Calls different function based of what menuChoice
+        // If it's 7, loop stops
         switch(menuChoice)
         {
             case 1:
@@ -200,6 +208,7 @@ void Park::RunRide() const
     int rideChoice = 0;
     int validChoice = false;
 
+    // Loops through vector to display the rides and their ride status
     for (unsigned int i = 0; i < m_rides.size(); i++)
     {
         cout << i+1 << ". " << m_rides.at(i)->GetName() << " (" << m_rides.at(i)->StatusToString() << ')' << endl;
@@ -208,6 +217,7 @@ void Park::RunRide() const
     cout << "Select a ride: ";
     cin >> rideChoice;
 
+    // Validates rideChoice
     while (!validChoice)
     {
         validChoice = ValidRideIndex(rideChoice);
@@ -221,6 +231,8 @@ void Park::RunRide() const
         }
     }
 
+    // Checks if the ride choses has ride status CLOSED or MAINTENANCE
+    // Will not do a ride cycle if so
     if (m_rides.at(rideChoice-1)->GetStatus() == CLOSED || m_rides.at(rideChoice-1)->GetStatus() == MAINTENANCE)
         cout << m_rides.at(rideChoice-1)->GetName() << " cannot run because it is " << m_rides.at(rideChoice-1)->StatusToString() << '.' << endl;
     else
@@ -235,15 +247,17 @@ void Park::RunAllRides() const
     
     cout << "\n** RUNNING OPEN RIDES **" << endl;
 
+    // Loops through vector to run only rides with the ride status OPEN
     for (unsigned int i = 0; i < m_rides.size(); i++)
     {
-        if (m_rides.at(i)->GetStatus() == OPEN)
+        if (m_rides.at(i)->GetStatus() == OPEN) // Checks if ride status is OPEN
         {
-            oneRideRan = true;
+            oneRideRan = true; // Confirms that atleast one ride was ran
             m_rides.at(i)->RideCycle();
         }
     }
 
+    // Runs if not one ride was ran
     if (!oneRideRan)
         cout << "There are no open riides." << endl;
 }
@@ -254,9 +268,10 @@ void Park::DisplayOperatingCosts() const
 {
     double cost = 0;
 
-    cout.precision(2);
+    cout.precision(2); // Formats decimal input to two decimal places
     cout << fixed << "\n** HOURLY OPERATING COSTS **";
 
+    // Loops through vector to display each ride's hourly cost and add that hourly cost to (cost)
     for (unsigned int i = 0; i < m_rides.size(); i++)
     {
         cout << m_rides.at(i)->GetName() << " : $" << m_rides.at(i)->CalculateHourlyCost() << endl;
@@ -272,7 +287,8 @@ void Park::ChangeRideStatus()
     int rideChoice = 0;
     int statusChoice = 0;
     bool validChoice = false;
-
+ 
+    // Loops through vector to display ride's status
     for (unsigned int i = 0; i < m_rides.size(); i++)
     {
         cout << i+1 << ". " << m_rides.at(i)->GetName() << " - " << m_rides.at(i)->StatusToString() << endl;
@@ -281,6 +297,7 @@ void Park::ChangeRideStatus()
     cout << "Select a ride: ";
     cin >> rideChoice;
 
+    // Valides rideChoices
     while (!validChoice)
     {
         validChoice = ValidRideIndex(rideChoice);
@@ -300,6 +317,7 @@ void Park::ChangeRideStatus()
          << "Select new status: ";
     cin >> statusChoice;
     
+    // Assigns chosen ride to a chosen status
     m_rides.at(rideChoice-1)->SetStatus(IntToStatus(statusChoice-1));
     cout << m_rides.at(rideChoice-1)->GetName() << " is now " << m_rides.at(rideChoice-1)->StatusToString() << '.' << endl;
 }
@@ -318,7 +336,8 @@ void Park::DisplayStatistics() const
 
     GetStatistics(openRides, closedRides, maintenanceRides, totalCapacity, totalCost); // Calculates statistics with pass my reference
 
-    cout.precision(2);
+    cout.precision(2); // Formats decimal input to two decimal places
+    // Displays park statistics
     cout << "\n** UMBC Adventure Park STATISTICS **" << endl
          << "Total Rides: " << totRides << endl
          << "Open Rides: " << openRides << endl
@@ -334,6 +353,7 @@ void Park::GetStatistics(int &openRides, int &closedRides,
                          int &maintenanceRides, int &totalCapacity,
                          double &totalCost) const
 {
+    // Loops through vector and counts status from each ride using pass by reference
     for (unsigned int i = 0; i < m_rides.size(); i++)
     {
         if (m_rides.at(i)->GetStatus() == OPEN)
@@ -365,7 +385,7 @@ RideStatus Park::IntToStatus(int value) const
 // Desc - Determines whether an index refers to a valid ride
 bool Park::ValidRideIndex(int index) const
 {
-
+    // Checks if (index) is in range based of 1-based indexing
     if (index > int(m_rides.size()) || index < 1)
         return false;
 
