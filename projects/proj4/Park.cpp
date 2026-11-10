@@ -197,25 +197,111 @@ void Park::DisplayRides() const
 // Desc - Allows the user to run one selected ride
 void Park::RunRide() const
 {
+    int rideChoice = 0;
+    int validChoice = false;
 
+    for (unsigned int i = 0; i < m_rides.size(); i++)
+    {
+        cout << i+1 << ". " << m_rides.at(i)->GetName() << " (" << m_rides.at(i)->StatusToString() << ')' << endl;
+    }
+    
+    cout << "Select a ride: ";
+    cin >> rideChoice;
+
+    while (!validChoice)
+    {
+        validChoice = ValidRideIndex(rideChoice);
+
+        if (!validChoice)
+        {
+            cin.clear();
+            cin.ignore(100, '\n');
+            cout << "Please enter a number from 1 to " << m_rides.size() << endl;
+            cin >> rideChoice;
+        }
+    }
+
+    if (m_rides.at(rideChoice-1)->GetStatus() == CLOSED || m_rides.at(rideChoice-1)->GetStatus() == MAINTENANCE)
+        cout << m_rides.at(rideChoice-1)->GetName() << " cannot run because it is " << m_rides.at(rideChoice-1)->StatusToString() << '.' << endl;
+    else
+        m_rides.at(rideChoice-1)->RideCycle();
 }
 
 // Name - RunAllRides
 // Desc - Runs one cycle for every open ride
 void Park::RunAllRides() const
 {
+    bool oneRideRan = false; // Checks if atleast one ride was ran from the for-loop
+    
+    cout << "\n** RUNNING OPEN RIDES **" << endl;
+
+    for (unsigned int i = 0; i < m_rides.size(); i++)
+    {
+        if (m_rides.at(i)->GetStatus() == OPEN)
+        {
+            oneRideRan = true;
+            m_rides.at(i)->RideCycle();
+        }
+    }
+
+    if (!oneRideRan)
+        cout << "There are no open riides." << endl;
 }
 
 // Name - DisplayOperatingCosts
 // Desc - Displays hourly operating costs for all rides
 void Park::DisplayOperatingCosts() const
 {
+    double cost = 0;
+
+    cout.precision(2);
+    cout << fixed << "\n** HOURLY OPERATING COSTS **";
+
+    for (unsigned int i = 0; i < m_rides.size(); i++)
+    {
+        cout << m_rides.at(i)->GetName() << " : $" << m_rides.at(i)->CalculateHourlyCost() << endl;
+        cost += m_rides.at(i)->CalculateHourlyCost();
+    }
+    cout << "Total Hourly Cost: " << cost << endl;
 }
 
 // Name - ChangeRideStatus
 // Desc - Changes the operating status of a selected ride
 void Park::ChangeRideStatus()
 {
+    int rideChoice = 0;
+    int statusChoice = 0;
+    bool validChoice = false;
+
+    for (unsigned int i = 0; i < m_rides.size(); i++)
+    {
+        cout << i+1 << ". " << m_rides.at(i)->GetName() << " - " << m_rides.at(i)->StatusToString() << endl;
+    }
+
+    cout << "Select a ride: ";
+    cin >> rideChoice;
+
+    while (!validChoice)
+    {
+        validChoice = ValidRideIndex(rideChoice);
+
+        if (!validChoice)
+        {
+            cin.clear();
+            cin.ignore(100, '\n');
+            cout << "Please enter a number from 1 to " << m_rides.size() << endl;
+            cin >> rideChoice;
+        }
+    }
+
+    cout << "1. OPEN" << endl
+         << "2. CLOSED" << endl
+         << "3. MAINTENANCE" << endl
+         << "Select new status: ";
+    cin >> statusChoice;
+    
+    m_rides.at(rideChoice-1)->SetStatus(IntToStatus(statusChoice-1));
+    cout << m_rides.at(rideChoice-1)->GetName() << " is now " << m_rides.at(rideChoice-1)->StatusToString() << '.' << endl;
 }
 
 // Name - DisplayStatistics
