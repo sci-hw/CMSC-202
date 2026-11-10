@@ -24,3 +24,12 @@ run:
 
 val:
 	valgrind ./proj4
+
+clean:
+	rm *.o
+	rm *~
+	rm *.gch
+	rm *.vgcore*
+
+submit:
+	cp Ride.h Ride.cpp RollerCoaster.h RollerCoaster.cpp WaterRide.h WaterRide.cpp FlatRide.h FlatRide.cpp Park.h Park.cpp proj4.cpp ~/cs202proj/proj4
