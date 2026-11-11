@@ -1,0 +1,53 @@
+
+[1] Empty list / one element
+  [32mPASS[0m new list is empty
+  [32mPASS[0m empty size is zero
+  [32mPASS[0m enqueue on empty
+  [32mPASS[0m peek/get singleton
+  [32mPASS[0m dequeue only element
+  [32mPASS[0m singleton removal returns to empty
+  [32mPASS[0m reuse after removing last node
+  [32mPASS[0m push then dequeue
+  [32mPASS[0m clear empty list safely
+
+[2] FIFO and LIFO behavior
+  [32mPASS[0m five enqueues
+  [32mPASS[0m queue FIFO order
+  [32mPASS[0m stack LIFO order
+  [32mPASS[0m mixed push/enqueue size
+  [32mPASS[0m mixed operation ordering
+
+[3] Index retrieval and deletion
+  [32mPASS[0m head/middle/tail GetAt
+  [32mPASS[0m remove head
+  [32mPASS[0m remove middle reconnects links
+  [32mPASS[0m remove tail
+  [32mPASS[0m enqueue works after tail removal
+  [32mPASS[0m repeated RemoveAt returns to empty
+  [32mPASS[0m reuse after RemoveAt emptied list
+
+[4] Deep copying, assignment, self-assignment
+  [32mPASS[0m copy constructor preserves order
+  [32mPASS[0m copy does not change when source changes
+  [32mPASS[0m source does not change when copy changes
+  [32mPASS[0m assignment replaces existing contents
+  [32mPASS[0m assigned list survives source Clear
+  [32mPASS[0m self-assignment preserves elements
+  [32mPASS[0m assignment from empty
+  [32mPASS[0m assignment into initially empty list
+  [32mPASS[0m copy construction from empty
+
+[5] Other type, const access, Display
+  [32mPASS[0m templated user-defined type; const Size/GetAt
+  [32mPASS[0m const Peek/IsEmpty
+  [32mPASS[0m Display prints all records
+  [32mPASS[0m RemoveAt returns user-defined type
+  [32mPASS[0m template instantiation with string
+
+[6] Larger sequence / cleanup
+  [32mPASS[0m 1000 element build
+  [32mPASS[0m 1000 FIFO removals
+  [32mPASS[0m 1000 element deep copy retained
+  [32mPASS[0m Clear twice
+
+RESULT: 39 passed, 0 failed
