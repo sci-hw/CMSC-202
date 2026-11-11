@@ -4,7 +4,7 @@ CXXFLAGS = -Wall
 proj4: proj4.cpp Park.o FlatRide.o RollerCoaster.o WaterRide.o Ride.o
 	$(CXX) $(CXXFLAGS) proj4.cpp Park.o FlatRide.o RollerCoaster.o WaterRide.o Ride.o -o proj4
 
-Park.o: Park.cpp FlatRide.o RollerCoaster.o WaterRide.o
+Park.o: Park.h Park.cpp FlatRide.o RollerCoaster.o WaterRide.o
 	$(CXX) $(CXXFLAGS) -c Park.cpp
 
 FlatRide.o: Ride.o FlatRide.h FlatRide.cpp
