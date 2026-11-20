@@ -141,6 +141,115 @@ private:
 
 // ---- Implementation ----
 // Template implementations must live in this header file
+template <class T>
+LList<T>::LList()
+{
+  m_head = nullptr;
+  m_tail = nullptr;
+  m_size = 0;
+}
 
+template <class T>
+LList<T>::LList(const LList<T>& source)
+{
+  m_head = nullptr;
+  m_tail = nullptr;
+  m_size = source.m_tail;
+
+  for (int i = 0; i < m_size; i++)
+  {
+    
+  }
+}
+
+template <class T>
+LList<T>& LList<T>::operator=(const LList<T>& source)
+{
+  
+}
+
+template <class T>
+LList<T>::~LList()
+{
+  Clear();
+}
+
+template <class T>
+void LList<T>::Enqueue(T data)
+{
+  
+}
+
+template <class T>
+T LList<T>::Dequeue()
+{
+  
+}
+
+template <class T>
+void LList<T>::Push(T data)
+{
+  
+}
+
+template <class T>
+T LList<T>::Pop()
+{
+  
+}
+
+template <class T>
+T LList<T>::Peek() const
+{
+  
+}
+
+template <class T>
+bool LList<T>::IsEmpty() const
+{
+  if (m_size == 0)
+    return true;
+  return false;
+}
+
+
+template <class T>
+int LList<T>::Size() const
+{
+  return m_size;
+}
+
+template <class T>
+void LList<T>::Display() const
+{
+  
+}
+
+template <class T>
+T LList<T>::GetAt(int index) const
+{
+  
+}
+
+template <class T>
+T LList<T>::RemoveAt(int index)
+{
+  
+}
+
+template <class T>
+void LList<T>::Clear()
+{
+  Node *prev = m_head;
+  Node *curr = prev;
+
+  while (curr != nullptr)
+  {
+    prev = curr;
+    curr = curr->m_next;
+    delete prev
+  }
+  m_head = nullptr;
+}
 
 #endif
