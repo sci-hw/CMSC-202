@@ -154,7 +154,7 @@ LList<T>::LList(const LList<T>& source)
 {
   m_head = nullptr;
   m_tail = nullptr;
-  m_size = source.m_tail;
+  m_size = source.m_size;
 
   for (int i = 0; i < m_size; i++)
   {
@@ -177,7 +177,19 @@ LList<T>::~LList()
 template <class T>
 void LList<T>::Enqueue(T data)
 {
-  
+  Node *newNode = new Node(data);
+  if (m_size == 0)
+  {
+    m_head = newNode;
+    m_tail = newNode;
+  }
+  else
+  {
+    m_tail-> m_next = newNode;
+    m_tail = newNode;
+  }
+
+  m_size++;
 }
 
 template <class T>
@@ -195,12 +207,30 @@ void LList<T>::Push(T data)
 template <class T>
 T LList<T>::Pop()
 {
+  if (m_size == 0)
+    return T{};
   
+  Node *temp = m_head;
+  T poppedData = m_head -> m_data;
+
+  m_head = temp -> m_next;
+  delete temp;
+  m_size--;
+
+  if (m_size == 0)
+    m_tail = nullptr;
+
+  return poppedData;
 }
 
 template <class T>
 T LList<T>::Peek() const
 {
+  if (m_size == 0)
+  {
+    cout << "List is empty" << endl;
+    return T{};
+  }
   
 }
 
@@ -234,7 +264,43 @@ T LList<T>::GetAt(int index) const
 template <class T>
 T LList<T>::RemoveAt(int index)
 {
+  Node *curr = m_head;
+  Node *prev = nullptr;
+
+  if (index < 0 || index > m_size)
+  {
+    cout << "Invalid Size" << endl;
+    return T{};
+  }
+  else if (index == 0)
+  {
+    m_head = curr -> m_next;
+    delete curr;
+    curr = nullptr;
+    m_size--;
+    
+    if (m_size == 0)
+      m_tail = nullptr;
+
+  }
   
+  for (int i = 0; i < index; i++)
+  {
+    prev = curr;
+    curr = curr -> m_next;
+  }
+
+  prev -> m_next = curr -> m_next;
+
+  if (curr -> m_next == nullptr)
+    m_tail = prev;
+
+  T removedData = curr -> m_data;
+  delete curr;
+  curr = nullptr;
+  m_size--;
+
+  return removedData;
 }
 
 template <class T>
@@ -247,7 +313,7 @@ void LList<T>::Clear()
   {
     prev = curr;
     curr = curr->m_next;
-    delete prev
+    delete prev;
   }
   m_head = nullptr;
 }
