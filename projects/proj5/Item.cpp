@@ -40,6 +40,6 @@ int Item::GetHealing() const
 // Outputs the output name
 ostream& operator<<(ostream& out, const Item& item)
 {
-    out << item.GetName() << endl;
+    out << item.GetName();
     return out;
 }

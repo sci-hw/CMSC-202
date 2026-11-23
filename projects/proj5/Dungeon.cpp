@@ -148,17 +148,111 @@ void Dungeon::Move()
 
 void Dungeon::TakeItem()
 {
+  int roomNum = m_state.room;
+  int goldAmount = m_rooms.at(roomNum).m_gold;
+  bool hasTaken = m_state.taken.at(roomNum);
+
+  // Checks if there is an item in the room
+  if (m_rooms.at(roomNum).m_enemyName != "" && m_state.defeated.at(roomNum) == false)
+    cout << "You must defeat the enemy first." << endl;
+  else if ((m_rooms.at(roomNum).m_itemName == "" && goldAmount <= 0) || m_state.dropWaiting.at(roomNum) == false)
+    cout << "Nothing left to collect." << endl;
+  // Checks if there are still enemies in the room
   
+  else
+  {
+    m_history.Push(m_state);
+    
+    
+    if (m_state.dropWaiting.at(roomNum) == true)
+    {
+      Item enemyDrop = m_state.drops.at(roomNum);
+      m_state.dropWaiting.at(roomNum) = false;
+      m_state.inventory.Enqueue(enemyDrop);
+      cout << "Collected dropped item: " << enemyDrop.GetName() << '.' << endl;
+    }
+    else if (hasTaken == false && m_rooms.at(roomNum).m_itemName != "")
+    {
+      string roomItemName = m_rooms.at(roomNum).m_itemName;
+      int roomItemAmount = m_rooms.at(roomNum).m_itemHealing;
+      Item roomItem(roomItemName, roomItemAmount);
+      m_state.inventory.Enqueue(roomItem);
+      m_state.taken.at(roomNum) = true;
+      cout << "Collected " << roomItemName << '.' << endl;
+    }
+
+    if (goldAmount > 0 && !hasTaken)
+    {
+      m_state.gold += m_rooms.at(roomNum).m_gold;
+      m_state.taken.at(roomNum) = true;
+      cout << "Collected " << goldAmount << " gold." << endl;
+    }
+  }
 }
 
 void Dungeon::UsePotion()
 {
+  int healingItemPos = FindPotion();
 
+  // Checks if the player is at maximum health or if the 
+  if (m_state.health == STARTING_HEALTH || healingItemPos == -1)
+  {
+    cout << "No usable potion or health is already full." << endl;
+  }
+  else
+  {
+    m_history.Push(m_state);
+
+    int prevHealth = m_state.health; // Stores current player's health
+    int itemHealingAmount = m_state.inventory.GetAt(healingItemPos).GetHealing(); // Stores amount the item heals
+
+    if (itemHealingAmount > (STARTING_HEALTH - prevHealth))
+      m_state.health = STARTING_HEALTH;
+    else
+      m_state.health += itemHealingAmount;
+
+    m_state.inventory.RemoveAt(healingItemPos);
+    cout << "Used Healing Potion. Health: " << m_state.health << '.' << endl;
+  }
 }
 
 void Dungeon::Fight()
 {
+  int roomNum = m_state.room;
 
+  if (m_rooms.at(roomNum).m_enemyName == "")
+  {
+    cout << "No enemy to fight here." << endl;
+  }
+  else if (m_state.health <= m_rooms.at(roomNum).m_enemyDamage)
+  {
+    cout << "You do not have the health for this fight" << endl;
+  }
+  else
+  {
+    m_state.health -= m_rooms.at(roomNum).m_enemyDamage;
+    int itemChance = rand() % 100;
+    Item enemyItem;
+
+    cout << "Defeated " << m_rooms.at(roomNum).m_enemyName << "! Lost " << m_rooms.at(roomNum).m_enemyDamage << " health." << endl;
+
+    if (itemChance < 75)
+    {
+      enemyItem = RollLoot();
+      m_state.defeated.at(roomNum) = true;
+      m_state.dropWaiting.at(roomNum) = true;
+      m_state.drops.at(roomNum) = enemyItem;
+
+      cout << "The enemy dropped " << enemyItem.GetName() << ". Take it to collect it." << endl;
+    }
+    else
+    {
+      m_state.defeated.at(roomNum) = true;
+      m_state.dropWaiting.at(roomNum) = false;
+
+      cout << "No item dropped this time." << endl;
+    }
+  }
 }
 
 void Dungeon::Undo()
@@ -168,10 +262,30 @@ void Dungeon::Undo()
 
 int Dungeon::FindPotion() const
 {
+  int healingPosition = -1;
 
+  for (int i = 0; i < m_state.inventory.Size(); i++)
+  {
+    if (m_state.inventory.GetAt(i).GetHealing() > 0)
+    {
+      healingPosition = i;
+      return healingPosition;
+    }
+  }
+  return healingPosition; // Returns -1 if no position was found
 }
 
 bool Dungeon::HasKey() const
 {
+  bool hasKey = false;
+  
+  for (int i = 0; i < m_state.inventory.Size(); i++)
+  {
+    if (m_state.inventory.GetAt(i).GetName() == VAULT_KEY)
+    {
+      hasKey = true;
+    }
+  }
 
+  return hasKey;
 }
