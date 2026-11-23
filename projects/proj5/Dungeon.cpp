@@ -82,3 +82,96 @@ void Dungeon::Start() {
     }
   }
 }
+
+bool Dungeon::LoadRooms(const string& filename)
+{
+  ifstream file;
+  file.open(filename);
+
+  if (!file.is_open())
+  {
+    return false;
+  }
+
+  string idStr = "";
+  string name = "";
+  string description = "";
+  string itemName = "";
+  string itemHealingStr = "";
+  string goldStr = "";
+  string enemyName = "";
+  string enemyDamageStr = "";
+
+  int id = 0;
+  int itemHealing = 0;
+  int gold = 0;
+  int enemyDamage = 0;
+
+
+  while (getline(file, idStr, DELIMITER))
+  {
+    getline(file, name, DELIMITER);
+    getline(file, description, DELIMITER);
+    getline(file, itemName, DELIMITER);
+    getline(file, itemHealingStr, DELIMITER);
+    getline(file, goldStr, DELIMITER);
+    getline(file, enemyName, DELIMITER);
+    getline(file, enemyDamageStr);
+  
+    id = stoi(idStr);
+    itemHealing = stoi(itemHealingStr);
+    gold = stoi(goldStr);
+    enemyDamage = stoi(enemyDamageStr);
+
+    m_rooms.push_back(Room(id, name, description, itemName, itemHealing, gold, enemyName, enemyDamage));
+  }
+
+  // Initializes the state for each room
+  m_state.taken.resize(m_rooms.size(), false);
+  m_state.defeated.resize(m_rooms.size(), false);
+  m_state.dropWaiting.resize(m_rooms.size(), false);
+  m_state.drops.resize(m_rooms.size(), Item());
+
+  return true;
+  
+}
+
+void Dungeon::SaveUndo()
+{
+
+}
+
+void Dungeon::Move()
+{
+
+}
+
+void Dungeon::TakeItem()
+{
+  
+}
+
+void Dungeon::UsePotion()
+{
+
+}
+
+void Dungeon::Fight()
+{
+
+}
+
+void Dungeon::Undo()
+{
+
+}
+
+int Dungeon::FindPotion() const
+{
+
+}
+
+bool Dungeon::HasKey() const
+{
+
+}

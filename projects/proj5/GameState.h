@@ -23,7 +23,7 @@ struct GameState {
   int room;                 // Current room index
   int health;               // Player's current health
   int gold;                 // Player's collected gold
-  vector<bool> taken;       // Whether original room loot was collected
+  vector<bool> taken;        // Whether original room loot was collected
   vector<bool> defeated;    // Whether each enemy was defeated
   vector<bool> dropWaiting; // Whether dropped loot remains on the ground
   vector<Item> drops;       // Enemy drop associated with each room

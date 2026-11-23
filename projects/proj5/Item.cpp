@@ -16,7 +16,7 @@
 
 // Item
 // Constructor for Item
-Item::Item(string name = "", int healing = 0) // Initialized parameters
+Item::Item(string name, int healing) // Initialized parameters
 {
     m_name = name;
     m_healing = healing;
@@ -40,6 +40,6 @@ int Item::GetHealing() const
 // Outputs the output name
 ostream& operator<<(ostream& out, const Item& item)
 {
-    out << item.GetName();
+    out << item.GetName() << endl;
     return out;
 }
