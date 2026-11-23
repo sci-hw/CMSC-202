@@ -155,7 +155,7 @@ void Dungeon::TakeItem()
   // Checks if there is an item in the room
   if (m_rooms.at(roomNum).m_enemyName != "" && m_state.defeated.at(roomNum) == false)
     cout << "You must defeat the enemy first." << endl;
-  else if ((m_rooms.at(roomNum).m_itemName == "" && goldAmount <= 0) || m_state.dropWaiting.at(roomNum) == false)
+  else if (((m_rooms.at(roomNum).m_itemName == "" && goldAmount <= 0) || hasTaken == true) && m_state.dropWaiting.at(roomNum) == false)
     cout << "Nothing left to collect." << endl;
   // Checks if there are still enemies in the room
   
@@ -171,7 +171,7 @@ void Dungeon::TakeItem()
       m_state.inventory.Enqueue(enemyDrop);
       cout << "Collected dropped item: " << enemyDrop.GetName() << '.' << endl;
     }
-    else if (hasTaken == false && m_rooms.at(roomNum).m_itemName != "")
+    if (hasTaken == false && m_rooms.at(roomNum).m_itemName != "")
     {
       string roomItemName = m_rooms.at(roomNum).m_itemName;
       int roomItemAmount = m_rooms.at(roomNum).m_itemHealing;
@@ -180,12 +180,15 @@ void Dungeon::TakeItem()
       m_state.taken.at(roomNum) = true;
       cout << "Collected " << roomItemName << '.' << endl;
     }
-
     if (goldAmount > 0 && !hasTaken)
     {
       m_state.gold += m_rooms.at(roomNum).m_gold;
       m_state.taken.at(roomNum) = true;
       cout << "Collected " << goldAmount << " gold." << endl;
+    }
+    if (roomNum == m_rooms.size() - 1)
+    {
+      cout << "Victory! The vault is yours!" << endl;
     }
   }
 }
@@ -220,7 +223,7 @@ void Dungeon::Fight()
 {
   int roomNum = m_state.room;
 
-  if (m_rooms.at(roomNum).m_enemyName == "")
+  if (m_rooms.at(roomNum).m_enemyName == "" || m_state.defeated.at(roomNum) == true) 
   {
     cout << "No enemy to fight here." << endl;
   }
