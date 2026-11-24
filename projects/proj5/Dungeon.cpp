@@ -141,8 +141,17 @@ void Dungeon::SaveUndo()
 
 }
 
-void Dungeon::Move()
+void Dungeon::Move() 
 {
+  int moveChoice;
+  bool hasKey = HasKey();
+  int roomIndex = m_state.room;
+
+  cout << "Move (-1 for back, 1 for forward): -";
+  cin >> moveChoice;
+
+
+  if ()
 
 }
 
@@ -161,9 +170,8 @@ void Dungeon::TakeItem()
   
   else
   {
-    m_history.Push(m_state);
-    
-    
+    m_history.Push(m_state); // Saves the state before any changes
+
     if (m_state.dropWaiting.at(roomNum) == true)
     {
       Item enemyDrop = m_state.drops.at(roomNum);
@@ -186,7 +194,7 @@ void Dungeon::TakeItem()
       m_state.taken.at(roomNum) = true;
       cout << "Collected " << goldAmount << " gold." << endl;
     }
-    if (roomNum == m_rooms.size() - 1)
+    if (roomNum == m_rooms.size() - 1) 
     {
       cout << "Victory! The vault is yours!" << endl;
     }
