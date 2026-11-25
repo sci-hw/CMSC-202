@@ -138,25 +138,61 @@ bool Dungeon::LoadRooms(const string& filename)
 
 void Dungeon::SaveUndo()
 {
-
+  m_history.Push(m_state);
 }
 
 void Dungeon::Move() 
 {
   int moveChoice;
-  bool hasKey = HasKey();
+  
   int roomIndex = m_state.room;
 
-  cout << "Move (-1 for back, 1 for forward): -";
+  cout << "Move (-1 for back, 1 for forward): ";
   cin >> moveChoice;
 
+  if (((roomIndex == 0) && (moveChoice == -1)) || ((roomIndex == (int(m_rooms.size()) - 1)) && (moveChoice == 1)) || (moveChoice != 1 && moveChoice != -1))
+  {
+    cout << "You cannot move that way." << endl;
+  }
+  else if (m_rooms.at(roomIndex).m_enemyName != "" && m_state.defeated.at(roomIndex) == false)
+  {
+    cout << "Defeat this room's enemy before leaving." << endl;
+  }
+  else
+  {
+    if (moveChoice == 1)
+    {
+      m_state.room++;
+      roomIndex++;
+    }
+    else
+    {
+      m_state.room--;
+      roomIndex--;
+    }
+    
 
-  if ()
-
+    cout << "\n" << '[' << roomIndex << ": " << m_rooms.at(roomIndex).m_name << ']' << endl
+         << m_rooms.at(roomIndex).m_description << endl;
+    
+    if (m_rooms.at(roomIndex).m_enemyName != "" && m_state.defeated.at(roomIndex) == false)
+    {
+      cout << "An enemy blocks the room: " << m_rooms.at(roomIndex).m_enemyName << endl;
+    }
+    if (m_rooms.at(roomIndex).m_itemName != "" && m_state.taken.at(roomIndex) == false)
+    {
+      cout << "On the ground: " << m_rooms.at(roomIndex).m_itemName << endl;
+    }
+    if (m_rooms.at(roomIndex).m_gold > 0 && m_state.taken.at(roomIndex) == false)
+    {
+      cout << "You see " << m_rooms.at(roomIndex).m_gold << " gold." << endl;
+    }
+  }
 }
 
 void Dungeon::TakeItem()
 {
+  bool hasKey = HasKey();
   int roomNum = m_state.room;
   int goldAmount = m_rooms.at(roomNum).m_gold;
   bool hasTaken = m_state.taken.at(roomNum);
@@ -170,7 +206,7 @@ void Dungeon::TakeItem()
   
   else
   {
-    m_history.Push(m_state); // Saves the state before any changes
+    SaveUndo();
 
     if (m_state.dropWaiting.at(roomNum) == true)
     {
@@ -190,13 +226,23 @@ void Dungeon::TakeItem()
     }
     if (goldAmount > 0 && !hasTaken)
     {
-      m_state.gold += m_rooms.at(roomNum).m_gold;
-      m_state.taken.at(roomNum) = true;
-      cout << "Collected " << goldAmount << " gold." << endl;
-    }
-    if (roomNum == m_rooms.size() - 1) 
-    {
-      cout << "Victory! The vault is yours!" << endl;
+      if (roomNum == int(m_rooms.size()) - 1 && hasKey)
+      {
+        m_state.gold += m_rooms.at(roomNum).m_gold;
+        m_state.taken.at(roomNum) = true;
+        cout << "Collected " << goldAmount << " gold." << endl;
+        cout << "Victory! The vault is yours!" << endl;
+      }
+      else if (roomNum != int(m_rooms.size()) - 1)
+      {
+        m_state.gold += m_rooms.at(roomNum).m_gold;
+        m_state.taken.at(roomNum) = true;
+        cout << "Collected " << goldAmount << " gold." << endl;
+      }
+      else if (!hasKey)
+      {
+        cout << "You do not have the vault key" << endl;
+      }
     }
   }
 }
@@ -212,7 +258,7 @@ void Dungeon::UsePotion()
   }
   else
   {
-    m_history.Push(m_state);
+    SaveUndo();
 
     int prevHealth = m_state.health; // Stores current player's health
     int itemHealingAmount = m_state.inventory.GetAt(healingItemPos).GetHealing(); // Stores amount the item heals
@@ -268,7 +314,35 @@ void Dungeon::Fight()
 
 void Dungeon::Undo()
 {
+  
+  if (m_history.Size() == 0)
+  {
+    cout << "No previous game states available" <<  endl;
+  }
+  else
+  {
+    GameState prevState = m_history.Pop();
+    m_state = prevState;
+    int roomIndex = m_state.room;
+    cout << "Previous game state restored" << endl;
 
+    cout << "\n" << '[' << roomIndex << ": " << m_rooms.at(roomIndex).m_name << ']' << endl
+         << m_rooms.at(roomIndex).m_description << endl;
+    
+    if (m_rooms.at(roomIndex).m_enemyName != "")
+    {
+      cout << "An enemy blocks the room: " << m_rooms.at(roomIndex).m_enemyName << endl;
+    }
+    if (m_rooms.at(roomIndex).m_itemName != "")
+    {
+      cout << "On the ground: " << m_rooms.at(roomIndex).m_itemName << endl;
+    }
+    if (m_rooms.at(roomIndex).m_gold > 0)
+    {
+      cout << "You see " << m_rooms.at(roomIndex).m_gold << " gold." << endl;
+    }
+    
+  }
 }
 
 int Dungeon::FindPotion() const

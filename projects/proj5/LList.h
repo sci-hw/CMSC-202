@@ -295,7 +295,7 @@ void LList<T>::Display() const
 
   while (temp != nullptr)
   {
-    cout << temp ->m_data;
+    cout << temp -> m_data;
     temp = temp -> m_next;
   }
 }
