@@ -141,6 +141,9 @@ private:
 
 // ---- Implementation ----
 // Template implementations must live in this header file
+
+// Construcor
+// Initializes an empty linked list with no nodes.
 template <class T>
 LList<T>::LList()
 {
@@ -149,6 +152,8 @@ LList<T>::LList()
   m_size = 0;
 }
 
+// LList (Copy Constructor)
+// Creates a deep copy of another LList, duplicating all nodes in order.
 template <class T>
 LList<T>::LList(const LList<T>& source)
 {
@@ -156,8 +161,9 @@ LList<T>::LList(const LList<T>& source)
   m_tail = nullptr;
   m_size = 0;
 
-  Node *curr = source.m_head;
+  Node *curr = source.m_head; // Makes a pointer that points to the start of the source list
 
+  // Enques data from source LL to copy to a new LL
   while (curr != nullptr)
   {
     Enqueue(curr -> m_data);
@@ -165,37 +171,47 @@ LList<T>::LList(const LList<T>& source)
   }
 }
 
+// operator= (Assignment Operator)
+// Deep copies another LList into this one, replacing existing contents.
 template <class T>
 LList<T>& LList<T>::operator=(const LList<T>& source)
 {
+  // Checks for self assignment
   if (this != &source)
   {
-    Clear();
-    Node *curr = source.m_head;
+    Clear(); // Remvoes everything from the list
+    Node *curr = source.m_head; // Makes a pointer that points to the start of the source list
+    // Enques data from source LL to copy to a new LL
     while (curr != nullptr)
   {
     Enqueue(curr -> m_data);
     curr = curr -> m_next;
   }
   }
-  return *this;
+  return *this; // Returns assigned to list
 }
 
+// ~LList (Destructor)
+// Deallocates all nodes in the list
 template <class T>
 LList<T>::~LList()
 {
   Clear();
 }
 
+// Enqueue
+// Inserts a new node containing data at the back of the list.
 template <class T>
 void LList<T>::Enqueue(T data)
 {
-  Node *newNode = new Node(data);
+  Node *newNode = new Node(data); // Makes new node from argument
+  // If list is empty, has m_head and m_tail point to the new node
   if (m_size == 0)
   {
     m_head = newNode;
     m_tail = newNode;
   }
+  // Adds to the end of the linked list
   else
   {
     m_tail-> m_next = newNode;
@@ -205,16 +221,20 @@ void LList<T>::Enqueue(T data)
   m_size++;
 }
 
+// Dequeue
+// Removes and returns the data from the front node of the list.
 template <class T>
 T LList<T>::Dequeue()
 {
-  Node *temp = m_head; 
+  Node *temp = m_head;
+  // If list is empty, it can't dequeue anything and returns T{}
   if (m_size == 0)
   {
     cout << "Cannot dequeue, empty list" << endl;
     return T{};
   }
 
+  // 
   m_head = temp->m_next;
   T dequeuedData = temp -> m_data;
   m_size--;
