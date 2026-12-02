@@ -1,3 +1,17 @@
+/*****************************************
+** File: Dungeon.cpp
+** Project: CMSC 202 Project 5, Fall 2026
+** Author: Somtochi Izugbara
+** Date: 11/24/26
+** Section: 30/34
+** E-mail: sizugba1@gl.umbc.edu
+**
+** This file contains the driver program for Dungeon.h.
+** This program definies all constructors, destructors, and member functions
+** for Dungeon.h
+**
+***********************************************/
+
 #include "Dungeon.h"
 
 Dungeon::Dungeon() {}
@@ -83,6 +97,8 @@ void Dungeon::Start() {
   }
 }
 
+// Name - LoadRooms
+// Desc - Loads all rooms from the specified input file
 bool Dungeon::LoadRooms(const string& filename)
 {
   ifstream file;
@@ -136,11 +152,15 @@ bool Dungeon::LoadRooms(const string& filename)
   
 }
 
+// Name - SaveUndo
+// Desc - Pushes a copy of the current game state onto the undo stack.
 void Dungeon::SaveUndo()
 {
   m_history.Push(m_state);
 }
 
+// Name - Move
+// Desc - Prompts the player to move forward or backward one room.
 void Dungeon::Move() 
 {
   int moveChoice;
@@ -190,6 +210,8 @@ void Dungeon::Move()
   }
 }
 
+// Name - TakeItem
+// Desc - Collects available room treasure or a defeated enemy's
 void Dungeon::TakeItem()
 {
   bool hasKey = HasKey();
@@ -247,6 +269,8 @@ void Dungeon::TakeItem()
   }
 }
 
+// Name - UsePotion
+// Desc - Consumes the first healing item in the player inventory.
 void Dungeon::UsePotion()
 {
   int healingItemPos = FindPotion();
@@ -273,6 +297,8 @@ void Dungeon::UsePotion()
   }
 }
 
+// Name - Fight
+// Desc - Resolves a battle with an undefeated enemy in the current room.
 void Dungeon::Fight()
 {
   int roomNum = m_state.room;
@@ -312,6 +338,9 @@ void Dungeon::Fight()
   }
 }
 
+// Name - Undo
+// Desc - Restores the last saved game-state snapshot from the
+//        history stack. Indicates if nothing to undo.
 void Dungeon::Undo()
 {
   
@@ -345,6 +374,8 @@ void Dungeon::Undo()
   }
 }
 
+// Name - FindPotion
+// Desc - Searches inventory for the first item with positive healing.
 int Dungeon::FindPotion() const
 {
   int healingPosition = -1;
@@ -360,6 +391,8 @@ int Dungeon::FindPotion() const
   return healingPosition; // Returns -1 if no position was found
 }
 
+// Name - HasKey
+// Desc - Searches inventory for an item named Vault Key.
 bool Dungeon::HasKey() const
 {
   bool hasKey = false;

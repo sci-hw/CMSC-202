@@ -234,19 +234,24 @@ T LList<T>::Dequeue()
     return T{};
   }
 
-  // 
+  // Makes m_head point to the next node, gets data from previous m_head, and deletes previous m_head
   m_head = temp->m_next;
   T dequeuedData = temp -> m_data;
+  delete temp;
   m_size--;
   return dequeuedData;  
 }
 
+// Push
+// Inserts a new node containing data at the front of the list.
 template <class T>
 void LList<T>::Push(T data)
 {
+  // New data for the list
   Node* newNode = new Node(data);
   Node* temp = m_head;
 
+  // If list is empty, has m_head and m_tail point to the newely inserted node
   if (m_size == 0)
   {
     m_head = newNode;
@@ -255,22 +260,26 @@ void LList<T>::Push(T data)
     return;
   }
 
+  // Inserts at the front of the list
   m_head = newNode;
   m_head -> m_next = temp;
   m_size++;
 }
 
+// Pop
+// Removes and returns the data from the front node of the list.
 template <class T>
 T LList<T>::Pop()
 {
+  // No return if list is empty
   if (m_size == 0)
     return T{};
   
   Node *temp = m_head;
-  T poppedData = m_head -> m_data;
+  T poppedData = m_head -> m_data; // Gets data from popped node
 
-  m_head = temp -> m_next;
-  delete temp;
+  m_head = temp -> m_next; // Rearrage to ignore popped node
+  delete temp; // deletes popped node
   m_size--;
 
   // Makes m_tail nullptr if the size of the list became 0 after a node was removed
@@ -280,19 +289,25 @@ T LList<T>::Pop()
   return poppedData;
 }
 
+// Peek
+// Returns the data at the front of the list without removing the node.
 template <class T>
 T LList<T>::Peek() const
 {
+  // Checks if nothing in in the list
   if (m_size == 0)
   {
     cout << "List is empty" << endl;
     return T{};
   }
 
+  // Returns data from front of the list
   T frontData = m_head -> m_data;
   return frontData;
 }
 
+// IsEmpty
+// Returns true if the list contains no nodes, false otherwise.
 template <class T>
 bool LList<T>::IsEmpty() const
 {
@@ -301,18 +316,22 @@ bool LList<T>::IsEmpty() const
   return false;
 }
 
-
+// Size
+//  Returns the current number of nodes in the list.
 template <class T>
 int LList<T>::Size() const
 {
   return m_size;
 }
 
+// Display
+// Traverses the list from head to tail and prints each element
 template <class T>
 void LList<T>::Display() const
 {
   Node *temp = m_head;
 
+  // Outputs data from throughtout the list
   while (temp != nullptr)
   {
     cout << temp -> m_data;
@@ -320,6 +339,8 @@ void LList<T>::Display() const
   }
 }
 
+// Name - GetAt
+// Desc - Returns the data of the node at the given 0-based index
 template <class T>
 T LList<T>::GetAt(int index) const
 {
@@ -340,6 +361,8 @@ T LList<T>::GetAt(int index) const
   return gotData;
 }
 
+// Name - RemoveAt
+// Desc - Removes and returns the element at the given zero-based index.
 template <class T>
 T LList<T>::RemoveAt(int index)
 {
@@ -381,6 +404,8 @@ T LList<T>::RemoveAt(int index)
   return removedData;
 }
 
+// Name - Clear
+// Desc - Removes and deallocates all nodes in the list by repeatedly
 template <class T>
 void LList<T>::Clear()
 {
