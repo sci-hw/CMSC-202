@@ -28,9 +28,14 @@ public:
 //&&&&&&&&&&  IMPLEMENT sumGroceryList HERE &&&&&&&&&&&&
 int sumGroceryList(Node* curr) {
   // Base case - No more nodes
+  if (curr == nullptr)
+  {
+    return 0;
+  }
 
   // Recursive case 
   // Add the current item's quantity to the sum.
+  return curr->m_quant +  sumGroceryList(curr->m_next);
 
 }
 
@@ -42,9 +47,14 @@ int sumGroceryList(Node* curr) {
 //&&&&&&&&&&  IMPLEMENT deleteNodes HERE &&&&&&&&&&&&
 void deleteNodes(Node* curr) {
   // Base case - No more nodes
+  if (curr == nullptr)
+  {
+    return
+  }
 
   // Recursive case
-
+  deleteNodes(curr->m_next);
+  delete curr;
 }
 
 
